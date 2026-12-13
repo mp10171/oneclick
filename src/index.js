@@ -15,6 +15,10 @@ export default {
     if (p === '/api/admin/businesses') return adminApi({ request, env });
     if (p.startsWith('/api/')) return Response.json({ error: 'not_found' }, { status: 404 });
 
+    // /Admin, /THEHAIRSPACE -> lowercase URL par redirect
+    if (/^\/[^/.]+\/?$/.test(p) && p !== p.toLowerCase())
+      return Response.redirect(new URL(p.toLowerCase() + url.search, url).toString(), 301);
+
     // tamaru-domain.com/<slug>  -> business page
     if (/^\/[a-z0-9][a-z0-9-]{1,48}\/?$/i.test(p))
       return env.ASSETS.fetch(new Request(new URL('/app', url)));

@@ -29,6 +29,7 @@ export async function onRequest({ request, env }) {
   if (request.method === 'POST') {
     let b; try { b = await request.json(); } catch (e) { return json({ error: 'bad_json' }, 400); }
     const slug = str(b.slug, 50).toLowerCase();
+    if (['admin', 'app', 'index', 'api', 'js', 'css'].includes(slug)) return json({ error: 'Aa slug reserved che, biju naam rakho' }, 400);
     if (!SLUG_RE.test(slug)) return json({ error: 'Slug ma fakt a-z, 0-9 ane - vapro (2-50 akshar)' }, 400);
     if (!str(b.name)) return json({ error: 'Business name jaruri che' }, 400);
     if (!str(b.googleReviewUrl) && !str(b.placeId)) return json({ error: 'Google review link athva Place ID jaruri che' }, 400);
