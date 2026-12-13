@@ -81,11 +81,11 @@
     num($('apptCard'));
 
     const L = $('links');
-    // Order: AI Google Review, Find us, Facebook, Instagram, Rate card, Call, WhatsApp, Website, Google reviews
+    // Order: AI Google Review, Instagram, Facebook, Find us, Rate card, Call, WhatsApp, Website, Google reviews
     if (rv) L.append(row('brand:google', 'AI Google Review', 'AI draft · 5 languages · 30 sec', null, openReview, true));
-    if (b.mapUrl) L.append(row('brand:maps', 'Find us', 'Get directions', b.mapUrl));
-    if (b.facebook) L.append(row('brand:facebook', 'Facebook', 'Like our page', b.facebook));
     if (b.instagram) L.append(row('brand:instagram', 'Instagram', 'Follow along', b.instagram));
+    if (b.facebook) L.append(row('brand:facebook', 'Facebook', 'Like our page', b.facebook));
+    if (b.mapUrl) L.append(row('brand:maps', 'Find us', 'Get directions', b.mapUrl));
     if (b.rateCardUrl) L.append(row('≡', 'Rate card', 'See services & prices', b.rateCardUrl));
     if (b.phone) L.append(row('☏', 'Call', b.phone, telLink(b.phone)));
     if (b.whatsapp) L.append(row('brand:whatsapp', 'WhatsApp', 'Chat with us', waLink(b.whatsapp)));
