@@ -1,4 +1,4 @@
-import { SLUG_RE, json } from '../../../lib/shared.js';
+import { SLUG_RE, json } from '../../lib/shared.js';
 // GET /api/business/:slug  -> public business config
 export async function onRequestGet({ params, env }) {
   const slug = String(params.slug || '').toLowerCase();

@@ -1,6 +1,10 @@
 name = "oneclick"
-compatibility_date = "2024-11-01"
-pages_build_output_dir = "public"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
 
 # KV database: oneclick
 [[kv_namespaces]]

@@ -1,4 +1,4 @@
-import { SLUG_RE, month, json, isAdmin } from '../../../lib/shared.js';
+import { SLUG_RE, month, json, isAdmin } from '../../lib/shared.js';
 // Admin API (header x-admin-key required)
 // GET    -> list businesses with this month's copied-review count
 // POST   -> create / update business  (body = business config)

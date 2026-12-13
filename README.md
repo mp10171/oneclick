@@ -15,13 +15,17 @@ Admin panel: `tamaru-domain.com/admin`
 ## Folder
 ```
 public/            pages (app.html, admin.html, js, css)
-functions/         Cloudflare server APIs
+src/               Cloudflare Worker (APIs + routing)
 lib/shared.js      helper code
 wrangler.toml      Cloudflare settings (KV id ahiya)
 seed/              sample business JSON
 ```
 
-## LIVE karva na steps (Cloudflare Pages, free)
+## LIVE (GitHub thi automatic)
+GitHub `main` branch par push thay etle Cloudflare Worker `oneclick` automatic deploy thay che.
+Admin password: Cloudflare → Workers & Pages → oneclick → Settings → Variables and Secrets → Secret `ADMIN_KEY`.
+
+## Manual deploy (terminal thi, optional)
 
 **Jaruri:** Computer par Node.js 18+ (https://nodejs.org) ane Cloudflare account.
 
@@ -41,15 +45,15 @@ seed/              sample business JSON
    Output ma `id = "xxxx..."` aavse. E id `wrangler.toml` ma `PASTE_YOUR_KV_ID_HERE` ni jagyae paste karo.
 4. Pages project banavo (ek j vaar):
    ```
-   npx wrangler pages project create oneclick --production-branch main
+   # (Worker mate aa step ni jarur nathi)
    ```
 5. Admin password set karo (strong rakho):
    ```
-   npx wrangler pages secret put ADMIN_KEY --project-name oneclick
+   npx wrangler secret put ADMIN_KEY
    ```
 6. Deploy:
    ```
-   npx wrangler pages deploy
+   npx wrangler deploy
    ```
    Link malse: `https://oneclick.pages.dev` (jo e naam pehlathi koi e lidhelu hoy to Cloudflare `oneclick-xxxx.pages.dev` jevu naam aapse, ena par j aagal na steps karo)
 7. `https://oneclick.pages.dev/admin` kholo → ADMIN_KEY nakho → **+ New business** → details bharo → Save → QR download karo.
@@ -64,7 +68,7 @@ Cloudflare Dashboard → Workers & Pages → oneclick → Custom domains → `re
 
 ### Code badlya pachi update
 ```
-npx wrangler pages deploy
+npx wrangler deploy
 ```
 
 ### Local testing
