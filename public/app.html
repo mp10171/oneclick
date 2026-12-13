@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Loading…</title>
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/generator.js" defer></script>
+<script src="/js/app.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <div id="loading" class="center muted">Loading…</div>
+  <div id="notfound" class="center" hidden><h2>Page not found</h2><p class="muted">Aa business nu page available nathi.</p></div>
+
+  <main id="app" hidden>
+    <section class="card hero">
+      <div class="logo" id="logo"></div>
+      <h1 id="bizName"></h1>
+      <div class="muted" id="bizCity" style="font-weight:700;font-size:18px"></div>
+      <p id="tagline" class="muted"></p>
+    </section>
+
+    <section class="card" id="apptCard" hidden>
+      <div class="eyebrow">Quick appointment</div>
+      <div class="chips" id="apptChips"></div>
+    </section>
+
+    <nav class="links" id="links"></nav>
+
+    <section class="card" id="reviewCard" hidden>
+      <h2 style="text-align:center">Share your genuine experience</h2>
+      <p class="muted" style="text-align:center;margin:0">Tamara visit vishe select karo, draft automatic banse</p>
+
+      <div class="step"><span class="n">1</span>Select your rating<span class="r" id="ratingLabel"></span></div>
+      <div class="stars" id="stars"></div>
+
+      <div id="svcBlock">
+        <div class="step"><span class="n">2</span>Which service? <span class="opt">(optional)</span></div>
+        <div class="chips" id="svcChips"></div>
+      </div>
+
+      <div class="step"><span class="n" id="aspN">3</span><span id="aspTitle">What did you like?</span> <span class="opt">(max 3)</span></div>
+      <div class="chips" id="aspChips"></div>
+
+      <div id="staffBlock">
+        <div class="step"><span class="n" id="staffN">4</span>Who served you? <span class="opt">(optional)</span></div>
+        <div class="chips" id="staffChips"></div>
+      </div>
+
+      <div class="step"><span class="n" id="langN">5</span>Choose a language</div>
+      <div class="chips" id="langChips"></div>
+
+      <div class="draft">
+        <div class="draft-h"><span>📝 REVIEW DRAFT</span><span id="words" class="muted"></span></div>
+        <div id="draftEmpty" class="placeholder">Pehla upar rating select karo.</div>
+        <textarea id="draft" hidden></textarea>
+      </div>
+      <button class="btn ghost" id="newDraft" disabled>↻ Biju draft batavo</button>
+      <p class="note">✓ <b>Keep it genuine:</b> draft edit kari shako cho. Je line tamara real visit sathe match na thay e kadhi nakho.</p>
+      <button class="btn" id="copyBtn" disabled>📋 Copy Review &amp; Open Google</button>
+      <a class="btn ghost" id="privateFb" hidden style="text-align:center;text-decoration:none">💬 Owner ne private feedback mokalo (WhatsApp)</a>
+    </section>
+    <p class="center muted" style="padding:10px 0 0;font-size:13px">Powered by <b>OneClick</b></p>
+  </main>
+</div>
+<div class="bottombar" id="bottombar" hidden></div>
+<div id="toast"></div>
+</body>
+</html>

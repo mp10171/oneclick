@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>OneClick – Admin</title>
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/qrcode.min.js"></script>
+<script src="/js/generator.js"></script>
+</head>
+<body>
+<div class="wrap" style="max-width:760px">
+  <h1 style="margin:10px 0 16px">OneClick Admin</h1>
+
+  <section class="card" id="loginCard">
+    <div class="field"><label>Admin key</label><input id="key" type="password" placeholder="ADMIN_KEY"></div>
+    <button class="btn" id="loginBtn">Login</button>
+  </section>
+
+  <div id="panel" hidden>
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2>Businesses</h2><button class="mini" id="newBtn">+ New business</button>
+      </div>
+      <table><thead><tr><th>Name</th><th>Link</th><th>Reviews (this month)</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+    </section>
+
+    <section class="card" id="formCard" hidden>
+      <h2 id="formTitle">New business</h2>
+      <form id="f">
+        <div class="row">
+          <div class="field"><label>Business name *</label><input name="name" required></div>
+          <div class="field"><label>Slug (URL) *</label><input name="slug" required pattern="[a-z0-9][a-z0-9-]{1,48}" placeholder="thehairspace"><small>yoursite.com/<b>slug</b></small></div>
+        </div>
+        <div class="row">
+          <div class="field"><label>City</label><input name="city" placeholder="Ahmedabad"></div>
+          <div class="field"><label>Category</label><select name="category" id="cat"></select></div>
+        </div>
+        <div class="field"><label>Tagline</label><input name="tagline" placeholder="Premium unisex salon"></div>
+        <div class="field"><label>Services (comma thi alag)</label><input name="services" placeholder="Haircut, Hair Color, Hair Spa, Styling"></div>
+        <div class="field"><label>Staff names (optional, comma thi alag)</label><input name="staff" placeholder="Rahul, Neha"></div>
+        <div class="field"><label>Google review link *</label><input name="googleReviewUrl" placeholder="https://g.page/r/XXXX/review"><small>Google Business Profile → "Ask for reviews" → link copy karo. Athva niche Place ID aapo.</small></div>
+        <div class="field"><label>Google Place ID (optional)</label><input name="placeId" placeholder="ChIJ..."></div>
+        <div class="row">
+          <div class="field"><label>Phone</label><input name="phone" placeholder="9876543210"></div>
+          <div class="field"><label>WhatsApp number</label><input name="whatsapp" placeholder="9876543210"></div>
+        </div>
+        <div class="field"><label>Instagram URL</label><input name="instagram"></div>
+        <div class="field"><label>Facebook URL</label><input name="facebook"></div>
+        <div class="field"><label>Google Maps URL</label><input name="mapUrl"></div>
+        <div class="field"><label>Rate card URL (PDF/image link)</label><input name="rateCardUrl"></div>
+        <div class="field"><label>Website</label><input name="website"></div>
+        <div class="row">
+          <div class="field"><label>Logo URL</label><input name="logoUrl"></div>
+          <div class="field"><label>Theme color</label><input name="themeColor" type="color" value="#0b0b0b"></div>
+        </div>
+        <button class="btn" type="submit">Save</button>
+        <button class="btn ghost" type="button" id="cancelBtn">Cancel</button>
+      </form>
+    </section>
+
+    <section class="card" id="qrCard" hidden>
+      <h2 id="qrTitle">QR code</h2>
+      <p class="muted" id="qrLink" style="word-break:break-all"></p>
+      <div id="qrbox"></div>
+      <button class="btn" id="dlQr">Download QR (PNG)</button>
+    </section>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  let KEY = sessionStorage.getItem('adminKey') || '';
+  let data = [];
+  const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2500); };
+  const api = (method, body, q = '') => fetch('/api/admin/businesses' + q, {
+    method, headers: { 'x-admin-key': KEY, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined
+  }).then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || r.status); return j; });
+
+  Object.entries(ReviewGen.CATS).forEach(([k, v]) => { const o = document.createElement('option'); o.value = k; o.textContent = v.label; $('cat').appendChild(o); });
+
+  async function load() {
+    try { data = (await api('GET')).businesses; } catch (e) { sessionStorage.removeItem('adminKey'); $('loginCard').hidden = false; $('panel').hidden = true; return toast('Login fail: ' + e.message); }
+    sessionStorage.setItem('adminKey', KEY);
+    $('loginCard').hidden = true; $('panel').hidden = false;
+    const tb = $('rows'); tb.innerHTML = '';
+    if (!data.length) tb.innerHTML = '<tr><td colspan="4" class="muted">Haju koi business nathi. "+ New business" dabavo.</td></tr>';
+    data.forEach(b => {
+      const tr = document.createElement('tr');
+      const url = location.origin + '/' + b.slug;
+      tr.innerHTML = `<td><b></b><br><small class="muted"></small></td><td><a target="_blank"></a></td><td>${b.reviewsThisMonth}</td>
+        <td><button class="mini" data-a="edit">Edit</button><button class="mini" data-a="qr">QR</button><button class="mini" data-a="del">Delete</button></td>`;
+      tr.querySelector('b').textContent = b.name; tr.querySelector('small').textContent = (b.city || '') + ' · ' + b.category;
+      const a = tr.querySelector('a'); a.href = url; a.textContent = '/' + b.slug;
+      tr.querySelector('[data-a=edit]').onclick = () => edit(b);
+      tr.querySelector('[data-a=qr]').onclick = () => qr(b);
+      tr.querySelector('[data-a=del]').onclick = async () => { if (!confirm('Delete ' + b.name + '?')) return; await api('DELETE', null, '?slug=' + b.slug); toast('Deleted'); load(); };
+      tb.appendChild(tr);
+    });
+  }
+
+  function edit(b) {
+    const f = $('f'); f.reset();
+    $('formTitle').textContent = b ? 'Edit: ' + b.name : 'New business';
+    if (b) Object.keys(b).forEach(k => { if (f.elements[k]) f.elements[k].value = Array.isArray(b[k]) ? b[k].join(', ') : (b[k] || ''); });
+    if (!f.elements.themeColor.value) f.elements.themeColor.value = '#0b0b0b';
+    f.elements.slug.readOnly = !!b;
+    $('formCard').hidden = false; $('qrCard').hidden = true; $('formCard').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function qr(b) {
+    const url = location.origin + '/' + b.slug;
+    $('qrTitle').textContent = 'QR: ' + b.name; $('qrLink').textContent = url;
+    $('qrbox').innerHTML = '';
+    new QRCode($('qrbox'), { text: url, width: 320, height: 320, correctLevel: QRCode.CorrectLevel.H });
+    $('dlQr').onclick = () => {
+      const c = $('qrbox').querySelector('canvas'), m = 40;
+      const out = document.createElement('canvas'); out.width = c.width + m * 2; out.height = c.height + m * 2;
+      const x = out.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, out.width, out.height); x.drawImage(c, m, m);
+      const a = document.createElement('a');
+      a.href = out.toDataURL('image/png'); a.download = b.slug + '-qr.png'; a.click();
+    };
+    $('qrCard').hidden = false; $('formCard').hidden = true; $('qrCard').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  $('f').onsubmit = async e => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData($('f')).entries());
+    body.slug = body.slug.toLowerCase().trim();
+    try { const r = await api('POST', body); toast('Saved ✅'); $('formCard').hidden = true; await load(); qr(r.business); }
+    catch (err) { toast('Error: ' + err.message); }
+  };
+  $('loginBtn').onclick = () => { KEY = $('key').value.trim(); load(); };
+  $('newBtn').onclick = () => edit(null);
+  $('cancelBtn').onclick = () => { $('formCard').hidden = true; };
+  if (KEY) load();
+})();
+</script>
+</body>
+</html>

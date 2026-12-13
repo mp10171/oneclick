@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": ["/", "/admin", "/admin.html", "/app", "/app.html", "/index.html", "/js/*", "/css/*", "/favicon.ico"]
+}

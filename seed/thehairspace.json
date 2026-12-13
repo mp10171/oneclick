@@ -1,0 +1,21 @@
+{
+  "slug": "thehairspace",
+  "name": "The Hair Space",
+  "city": "Ahmedabad",
+  "tagline": "Premium hair salon",
+  "category": "salon",
+  "services": ["Haircut", "Hair Color", "Hair Spa", "Styling"],
+  "staff": [],
+  "googleReviewUrl": "https://g.page/r/REPLACE_ME/review",
+  "placeId": "",
+  "phone": "",
+  "whatsapp": "",
+  "instagram": "",
+  "facebook": "",
+  "mapUrl": "",
+  "rateCardUrl": "",
+  "website": "",
+  "logoUrl": "",
+  "themeColor": "#0b0b0b",
+  "active": true
+}
