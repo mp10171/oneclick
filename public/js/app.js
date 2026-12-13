@@ -21,13 +21,17 @@
   function chip(label, on, onClick, cls = '') {
     const c = el('button', 'chip ' + cls + (on ? ' on' : ''), label); c.type = 'button'; c.onclick = onClick; return c;
   }
+  const BRAND_ICONS = {whatsapp:'https://cdn.simpleicons.org/whatsapp/25D366',instagram:'https://cdn.simpleicons.org/instagram/E4405F',facebook:'https://cdn.simpleicons.org/facebook/0866FF',google:'https://cdn.simpleicons.org/google/4285F4',maps:'https://cdn.simpleicons.org/googlemaps/4285F4'};
+  const BRAND_FALLBACK = {whatsapp:'✆',instagram:'◎',facebook:'f',google:'G',maps:'⌖'};
+  function brandMark(name){const src=BRAND_ICONS[name];if(!src)return null;const img=el('img','brand-mark-icon');img.src=src;img.alt=name;img.loading='lazy';img.onerror=()=>img.replaceWith(BRAND_FALLBACK[name]||'↗');return img;}
+  function setupThemes(){const key='oneclick-theme:'+slug;const apply=theme=>{if(theme==='brand')document.documentElement.removeAttribute('data-profile-theme');else document.documentElement.dataset.profileTheme=theme;localStorage.setItem(key,theme);};apply(localStorage.getItem(key)||'brand');const trigger=$('themeToggle'),menu=$('themeMenu');if(!trigger||!menu)return;trigger.onclick=()=>{menu.hidden=!menu.hidden;};menu.querySelectorAll('[data-profile-theme]').forEach(btn=>btn.onclick=()=>{apply(btn.dataset.profileTheme);menu.hidden=true;});document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!trigger.contains(e.target))menu.hidden=true;});}
   function row(icon, title, sub, href, onClick, hl) {
     const a = el(href ? 'a' : 'button', 'row' + (hl ? ' hl' : ''));
     if (href) { a.href = href; if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; } }
     else a.type = 'button';
     if (onClick) a.onclick = onClick;
-    const i = el('i', '', icon), s = el('span'), b = el('b', '', title), sm = el('small', '', sub), ar = el('strong', '', '↗');
-    s.append(b, sm); a.append(i, s, ar); return a;
+    const i=el('i'), mark=icon.startsWith('brand:')?brandMark(icon.slice(6)):null; if(mark)i.append(mark);else i.textContent=icon;
+    const s=el('span'),b=el('b','',title),sm=el('small','',sub),ar=el('strong','','↗');s.append(b,sm);a.append(i,s,ar);return a;
   }
 
   async function load() {
@@ -35,7 +39,7 @@
     try {
       const r = await fetch('/api/business/' + encodeURIComponent(slug));
       if (!r.ok) return notFound();
-      st.biz = await r.json(); render();
+      st.biz = await r.json(); setupThemes(); render();
     } catch (e) { notFound(); }
   }
   function notFound() { $('loading').hidden = true; $('notfound').hidden = false; document.title = 'Not found – ONECLICK'; }
@@ -61,7 +65,7 @@
 
     // primary actions
     const pa = $('primaryActions');
-    if (b.whatsapp) { const a = el('a', 'primary', '✆ WhatsApp'); a.href = waLink(b.whatsapp); a.target = '_blank'; pa.append(a); }
+    if (b.whatsapp) { const a=el('a','primary'),ic=brandMark('whatsapp');if(ic)a.append(ic);a.append('WhatsApp');a.href=waLink(b.whatsapp);a.target='_blank';a.rel='noopener';pa.append(a); }
     if (b.phone) { const a = el('a', '', '☏ Call now'); a.href = telLink(b.phone); pa.append(a); }
     pa.hidden = !pa.children.length;
 
@@ -78,25 +82,25 @@
 
     const L = $('links');
     if (rv) L.append(row('★', 'Create your review', 'Takes 30 seconds · 5 languages', null, openReview, true));
-    if (b.mapUrl) L.append(row('⌖', 'Find us', 'Get directions', b.mapUrl));
-    if (b.instagram) L.append(row('◎', 'Instagram', 'Follow along', b.instagram));
-    if (b.facebook) L.append(row('f', 'Facebook', 'Like our page', b.facebook));
+    if (b.mapUrl) L.append(row('brand:maps', 'Find us', 'Get directions', b.mapUrl));
+    if (b.instagram) L.append(row('brand:instagram', 'Instagram', 'Follow along', b.instagram));
+    if (b.facebook) L.append(row('brand:facebook', 'Facebook', 'Like our page', b.facebook));
     if (b.rateCardUrl) L.append(row('≡', 'Rate card', 'See services & prices', b.rateCardUrl));
     if (b.website) L.append(row('◍', 'Website', 'Visit our site', b.website));
     if (b.phone) L.append(row('☏', 'Call', b.phone, telLink(b.phone)));
-    if (b.whatsapp) L.append(row('✆', 'WhatsApp', 'Chat with us', waLink(b.whatsapp)));
-    if (rv) L.append(row('G', 'Google reviews', 'Write directly on Google', rv));
+    if (b.whatsapp) L.append(row('brand:whatsapp', 'WhatsApp', 'Chat with us', waLink(b.whatsapp)));
+    if (rv) L.append(row('brand:google', 'Google reviews', 'Write directly on Google', rv));
     $('linksCard').hidden = !L.children.length;
     num($('linksCard'));
     if (rv) num($('reviewCard'), true);
 
     // bottom bar
     const bb = $('bottombar');
-    const add = (ic, t, h, fn) => { const a = el('a'); a.href = h || '#'; if (/^https?:/.test(h || '')) a.target = '_blank'; if (fn) a.onclick = e => { e.preventDefault(); fn(); }; a.append(el('span', '', ic), t); bb.append(a); };
+    const add=(ic,t,h,fn)=>{const a=el('a');a.href=h||'#';if(/^https?:/.test(h||'')){a.target='_blank';a.rel='noopener';}if(fn)a.onclick=e=>{e.preventDefault();fn();};const span=el('span'),mark=ic.startsWith('brand:')?brandMark(ic.slice(6)):null;if(mark)span.append(mark);else span.textContent=ic;a.append(span,t);bb.append(a);};
     if (rv) add('★', 'Review', null, openReview);
     if (b.phone) add('☏', 'Call', telLink(b.phone));
-    if (b.whatsapp) add('✆', 'WhatsApp', waLink(b.whatsapp));
-    if (b.mapUrl) add('⌖', 'Location', b.mapUrl);
+    if (b.whatsapp) add('brand:whatsapp', 'WhatsApp', waLink(b.whatsapp));
+    if (b.mapUrl) add('brand:maps', 'Location', b.mapUrl);
     bb.hidden = !bb.children.length;
 
     if (rv) {
