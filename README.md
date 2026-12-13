@@ -88,3 +88,20 @@ npm run dev                        # http://localhost:8788/admin
 ## Mahatva ni vaat (Google policy)
 - Review fakt real customer j lakhe, draft edit kari shake.
 - Reviews mate discount/gift na aapo, ane fakt khush customer ne j Google par na mokalo (review gating). Aa app ma badha rating mate Google option chalu j che.
+
+
+## Global UI/UX refresh (redesign/global-business-ui)
+
+This branch contains an additive design refresh for the public ONECLICK site, every generated business profile, and the admin console.
+
+### Included
+- Responsive shared UI layer in `public/css/refresh.css`.
+- Business profile theme picker: Business brand, Rose, Ocean, Forest, and Midnight. A customer's choice is remembered per business on that device.
+- Recognizable brand marks for WhatsApp, Instagram, Facebook, Google Reviews, and Google Maps, loaded from Simple Icons CDN.
+- Improved mobile profile cards, actions, spacing, and admin form surfaces.
+- Existing business data model, QR generation, review flow, admin APIs, and Cloudflare Worker routing remain unchanged.
+
+### Preview / release
+- Work is isolated on `redesign/global-business-ui`; `main` is not changed by this redesign.
+- Review this branch, run `npm install` and `npm run dev`, then verify the home page, admin page, and representative business slugs before merging/deploying.
+- Brand SVG marks require an internet connection to load from `cdn.simpleicons.org`.
