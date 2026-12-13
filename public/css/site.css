@@ -7,3 +7,4 @@
 .modal-monogram{overflow:hidden}
 .card-art.salon{background:#d9b8a6}.card-art.fitness{background:#c9d2b8}.card-art.interior{background:#d6cfbf}
 .card-art.health{background:#c9d6d2}.card-art.services{background:#d7d9c8}
+.logo-symbol{white-space:nowrap;letter-spacing:-.04em;grid-auto-flow:column;place-content:center}
