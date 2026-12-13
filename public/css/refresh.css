@@ -45,3 +45,64 @@
 .card-actions button,.card-actions a{transition:background .2s,color .2s}
 .card-actions button:hover,.card-actions a:hover{background:var(--dark);color:var(--lime)}
 @media(max-width:680px){.drawer{border-radius:0}.header{backdrop-filter:blur(12px)}}
+
+/* Rich business profile presentation */
+.page{max-width:560px;padding:0 18px 132px}
+.topbar{max-width:560px;padding:18px 22px 14px}
+.cover{height:190px;border-radius:22px;background-image:radial-gradient(circle at 78% 25%,#ffffff55 0 2px,transparent 3px),linear-gradient(135deg,var(--orange),#20231f)!important;box-shadow:var(--oc-shadow)}
+.cover:after{content:"";position:absolute;inset:auto 0 0;height:65%;background:linear-gradient(transparent,#0002)}
+.cover-chip,.cover-mark{z-index:1}
+.avatar{width:100px;height:100px;margin-top:-50px;border:5px solid var(--paper);box-shadow:0 12px 30px #0002}
+.profile h1{font-size:clamp(32px,8vw,42px);letter-spacing:-.07em}
+.tagline{max-width:420px;font-size:15px}
+.actions a,.actions button{border-radius:14px;min-height:54px;box-shadow:0 8px 24px #0000000d}
+.actions .primary{box-shadow:0 10px 25px color-mix(in srgb,var(--orange) 25%,transparent)}
+.block{margin-top:30px}
+.block>.eyebrow{font-size:10px;letter-spacing:.17em}
+.row{border-radius:16px;padding:14px;background:var(--paper2);border-color:var(--line);min-height:74px}
+.row:hover{transform:translateY(-2px);box-shadow:var(--oc-shadow)}
+.row i{width:48px;height:48px;border-radius:14px;background:var(--paper);color:var(--orange)}
+.row b{font-size:16px}
+.row.hl{border-radius:16px}
+.review{border-radius:24px;padding:26px 20px;box-shadow:0 18px 45px #0002}
+.review h2{font-size:clamp(30px,7vw,38px)}
+.chip{border-radius:12px}
+.star{border-radius:14px}
+.bottombar{bottom:12px;border-radius:20px;padding:9px;backdrop-filter:blur(18px);box-shadow:0 14px 45px #0005}
+.bottombar a{border-radius:13px}
+.bottombar a span{display:grid;place-items:center;min-height:22px}
+.brand-mark-icon{width:24px;height:24px;object-fit:contain}
+.actions .brand-mark-icon{width:20px;height:20px;filter:brightness(0) invert(1)}
+:root[data-profile-theme="midnight"] .cover{background-image:linear-gradient(135deg,#34453b,#141b18)!important}
+:root[data-profile-theme="midnight"] .avatar{border-color:var(--paper)}
+:root[data-profile-theme="midnight"] .row{background:var(--profile-card);color:var(--profile-ink)}
+:root[data-profile-theme="midnight"] .row i{background:#354239}
+:root[data-profile-theme="midnight"] .bottombar{background:#111713;border:1px solid #39473d}
+.theme-menu{border-radius:16px;overflow:hidden}
+.theme-menu button{padding:12px 14px}
+@media(max-width:520px){.page{padding-left:15px;padding-right:15px}.cover{height:175px}.profile h1{font-size:34px}.row{min-height:70px}}
+
+/* Homepage and admin finish */
+.announcement{font-size:9px;letter-spacing:.16em}
+.hero-visual{border-radius:46% 46% 18px 18px}
+.product-band,.profile-feature,.contact-section{position:relative;overflow:hidden}
+.product-band:before,.contact-section:before{content:"";position:absolute;width:480px;height:480px;border:1px solid #ffffff12;border-radius:50%;right:-180px;top:-220px;pointer-events:none}
+.work-toolbar{align-items:center}
+.business-card{border-radius:20px;padding:18px}
+.business-card .card-art{border-radius:14px;margin:-18px -18px 18px}
+.business-card .card-emblem{border-radius:20px}
+.business-card .card-meta{padding-top:14px}
+.contact-layout form{border-radius:22px;box-shadow:0 25px 70px #0002}
+.faq-list details{padding:21px 0}
+.footer{border-radius:30px 30px 0 0}
+.login-grid{align-items:center}
+.login-grid>div{max-width:500px}
+.panel-dark{border:1px solid #ffffff12}
+.dash-head{align-items:end}
+.stat{border-radius:12px 12px 0 0}
+.grid .card{border-radius:18px}
+.card-art{border-radius:18px 18px 0 0}
+.drawer{box-shadow:-30px 0 90px #0003}
+.drawer-head{background:var(--paper)}
+.drawer-foot{background:var(--paper2)}
+@media(max-width:650px){.announcement{padding:0 8px}.hero-visual{border-radius:150px 150px 14px 14px}.business-card{padding:16px}.business-card .card-art{margin:-16px -16px 16px}.contact-layout form{border-radius:18px}}
