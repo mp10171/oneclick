@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/admin.css"><link rel="stylesheet" href="/css/refresh.css">
 <script src="/js/qrcode.min.js"></script>
+<script src="/js/jspdf.umd.min.js"></script>
 <script src="/js/generator.js"></script>
 </head>
 <body>
@@ -162,10 +163,11 @@
     <div class="qr-info">
       <div class="eyebrow light"><span>✳</span> READY TO PRINT</div>
       <h2 id="qrTitle">Your <em>QR.</em></h2>
-      <p>Aa QR standee, table tent ke counter sticker par print karo. Ochama ochhi 5×5 cm size rakho.</p>
+      <p>Standee PDF (A5) sidhu print mate taiyar che. Fakt QR joie to PNG download karo. Ochama ochhi 5×5 cm size rakho.</p>
       <div class="qr-url" id="qrLink"></div>
       <div class="qr-btns">
-        <button class="button button-lime" id="dlQr">Download QR (PNG) <span>↓</span></button>
+        <button class="button button-lime" id="dlPdf">Download standee (PDF) <span>↓</span></button>
+        <button class="button button-line" id="dlQr">Download QR only (PNG) <span>↓</span></button>
         <button class="button button-line" id="copyLink">Copy page link <span>⧉</span></button>
         <a class="button button-line" id="openPage" target="_blank">Open page <span>↗</span></a>
       </div>

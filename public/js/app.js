@@ -81,14 +81,15 @@
     num($('apptCard'));
 
     const L = $('links');
-    if (rv) L.append(row('★', 'Create your review', 'Takes 30 seconds · 5 languages', null, openReview, true));
+    // Order: AI Google Review, Find us, Facebook, Instagram, Rate card, Call, WhatsApp, Website, Google reviews
+    if (rv) L.append(row('brand:google', 'AI Google Review', 'AI draft · 5 languages · 30 sec', null, openReview, true));
     if (b.mapUrl) L.append(row('brand:maps', 'Find us', 'Get directions', b.mapUrl));
-    if (b.instagram) L.append(row('brand:instagram', 'Instagram', 'Follow along', b.instagram));
     if (b.facebook) L.append(row('brand:facebook', 'Facebook', 'Like our page', b.facebook));
+    if (b.instagram) L.append(row('brand:instagram', 'Instagram', 'Follow along', b.instagram));
     if (b.rateCardUrl) L.append(row('≡', 'Rate card', 'See services & prices', b.rateCardUrl));
-    if (b.website) L.append(row('◍', 'Website', 'Visit our site', b.website));
     if (b.phone) L.append(row('☏', 'Call', b.phone, telLink(b.phone)));
     if (b.whatsapp) L.append(row('brand:whatsapp', 'WhatsApp', 'Chat with us', waLink(b.whatsapp)));
+    if (b.website) L.append(row('◍', 'Website', 'Visit our site', b.website));
     if (rv) L.append(row('brand:google', 'Google reviews', 'Write directly on Google', rv));
     $('linksCard').hidden = !L.children.length;
     num($('linksCard'));
@@ -97,7 +98,7 @@
     // bottom bar
     const bb = $('bottombar');
     const add=(ic,t,h,fn)=>{const a=el('a');a.href=h||'#';if(/^https?:/.test(h||'')){a.target='_blank';a.rel='noopener';}if(fn)a.onclick=e=>{e.preventDefault();fn();};const span=el('span'),mark=ic.startsWith('brand:')?brandMark(ic.slice(6)):null;if(mark)span.append(mark);else span.textContent=ic;a.append(span,t);bb.append(a);};
-    if (rv) add('★', 'Review', null, openReview);
+    if (rv) add('brand:google', 'AI Review', null, openReview);
     if (b.phone) add('☏', 'Call', telLink(b.phone));
     if (b.whatsapp) add('brand:whatsapp', 'WhatsApp', waLink(b.whatsapp));
     if (b.mapUrl) add('brand:maps', 'Location', b.mapUrl);

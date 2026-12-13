@@ -72,7 +72,7 @@
         </div>
         <div class="card-actions">
           <button data-a="edit" data-s="${esc(b.slug)}">EDIT</button>
-          <button data-a="qr" data-s="${esc(b.slug)}">QR</button>
+          <button data-a="qr" data-s="${esc(b.slug)}">QR · PDF</button>
           <a href="/${esc(b.slug)}" target="_blank">OPEN</a>
           <button data-a="del" data-s="${esc(b.slug)}">DELETE</button>
         </div>
@@ -130,7 +130,7 @@
     $('saveBtn').disabled = true;
     try {
       const r = await api('/api/admin/businesses', 'POST', body);
-      toast('Saved ✓'); closeEditor(); await loadClients();
+      toast('Saved ✓ · Standee PDF download karo'); closeEditor(); await loadClients();
       openQr(data.find(x => x.slug === r.business.slug) || r.business);
     } catch (err) { toast(err.message, true); }
     finally { $('saveBtn').disabled = false; }
@@ -158,6 +158,67 @@
     const x = out.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, out.width, out.height); x.drawImage(c, m, m);
     const a = document.createElement('a'); a.href = out.toDataURL('image/png'); a.download = qrFor.slug + '-qr.png'; a.click();
   };
+  // ---------- standee PDF (A5) ----------
+  function qrDataUrl(text) {
+    const box = document.createElement('div'); box.style.cssText = 'position:absolute;left:-9999px;top:0';
+    document.body.appendChild(box);
+    new QRCode(box, { text, width: 1000, height: 1000, colorDark: '#000000', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H });
+    const url = box.querySelector('canvas').toDataURL('image/png'); box.remove(); return url;
+  }
+  function makeStandeePdf(b) {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'mm', format: 'a5' });
+    const W = 148, H = 210, url = pageUrl(b.slug), c = cat(b.category);
+    const DARK = [32, 35, 31], LIME = [213, 237, 120], ORANGE = [239, 107, 67], GREY = [166, 170, 159];
+    doc.setFillColor(...DARK); doc.rect(0, 0, W, H, 'F');
+    doc.setDrawColor(52, 58, 50); doc.setLineWidth(0.5);
+    [26, 38, 50].forEach(r => doc.circle(W - 8, 14, r, 'S'));
+    // header: logo + tagline
+    doc.setFillColor(...ORANGE); doc.roundedRect(14, 10, 9, 9, 2, 2, 'F');
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(255, 255, 255); doc.text('1', 17.2, 16.9);
+    doc.setFillColor(...LIME); doc.circle(20.6, 16.3, 0.8, 'F');
+    doc.setFontSize(10); doc.text('ONECLICK', 26, 16.6);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(6.5); doc.setTextColor(...GREY);
+    doc.text('SCAN  ·  REVIEW  ·  CONNECT', W - 14, 16.6, { align: 'right' });
+    doc.setDrawColor(70, 76, 66); doc.setLineWidth(0.3); doc.line(14, 24, W - 14, 24);
+    // business name
+    let y = 40;
+    doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+    let fs = 26, lines;
+    do { doc.setFontSize(fs); lines = doc.splitTextToSize(b.name.toUpperCase(), W - 28); fs -= 2; } while (lines.length > 2 && fs > 14);
+    doc.text(lines, W / 2, y, { align: 'center' });
+    y += (lines.length - 1) * fs * 0.42 + 8;
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(...GREY);
+    doc.text([b.city, c.short].filter(Boolean).join('  ·  ').toUpperCase(), W / 2, y, { align: 'center' });
+    // headline
+    y += 14;
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(21); doc.setTextColor(255, 255, 255);
+    doc.text('LOVED YOUR VISIT?', W / 2, y, { align: 'center' });
+    y += 9; doc.setTextColor(...LIME);
+    doc.text('REVIEW US ON GOOGLE.', W / 2, y, { align: 'center' });
+    // QR card
+    y += 8;
+    const footerTop = H - 34, size = Math.min(78, footerTop - y - 4), pad = 5, x = (W - size) / 2;
+    doc.setFillColor(255, 255, 255); doc.roundedRect(x, y, size, size, 3, 3, 'F');
+    doc.addImage(qrDataUrl(url), 'PNG', x + pad, y + pad, size - pad * 2, size - pad * 2);
+    y += size + 7;
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(...LIME);
+    doc.text('POINT YOUR CAMERA HERE', W / 2, y, { align: 'center' });
+    // what's inside
+    const inside = ['AI Google Review'];
+    if (b.whatsapp) inside.push('WhatsApp'); if (b.mapUrl) inside.push('Directions');
+    if (b.instagram) inside.push('Instagram'); if (b.rateCardUrl) inside.push('Rate card');
+    y += 7; doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...GREY);
+    doc.text(inside.slice(0, 5).join('   ·   '), W / 2, y, { align: 'center' });
+    // footer
+    doc.setDrawColor(70, 76, 66); doc.line(14, H - 18, W - 14, H - 18);
+    doc.setFontSize(7); doc.setTextColor(...GREY);
+    doc.text(url.replace(/^https?:\/\//, ''), 14, H - 11);
+    doc.setFont('helvetica', 'bold'); doc.text('POWERED BY ONECLICK', W - 14, H - 11, { align: 'right' });
+    doc.save(b.slug + '-standee.pdf');
+  }
+  $('dlPdf').onclick = () => { try { makeStandeePdf(qrFor); toast('Standee PDF downloaded ✓'); } catch (err) { toast('PDF error: ' + err.message, true); } };
+
   $('copyLink').onclick = () => { navigator.clipboard?.writeText(pageUrl(qrFor.slug)).then(() => toast('Link copied ✓'), () => toast('Copy na thayu', true)); };
 
   // ---------- settings ----------
