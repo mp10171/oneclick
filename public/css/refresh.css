@@ -25,3 +25,11 @@
 :root[data-profile-theme] .kicker,:root[data-profile-theme] .tagline,:root[data-profile-theme] .row small{color:var(--profile-muted)}
 :root[data-profile-theme] .review{background:#20231f}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* App page palette wiring */
+:root[data-profile-theme="rose"]{--paper:var(--profile-bg);--paper2:var(--profile-card);--ink:var(--profile-ink);--muted:var(--profile-muted);--line:var(--profile-line);--orange:var(--profile-accent);--brand:var(--profile-accent)}
+:root[data-profile-theme="ocean"]{--paper:var(--profile-bg);--paper2:var(--profile-card);--ink:var(--profile-ink);--muted:var(--profile-muted);--line:var(--profile-line);--orange:var(--profile-accent);--brand:var(--profile-accent)}
+:root[data-profile-theme="forest"]{--paper:var(--profile-bg);--paper2:var(--profile-card);--ink:var(--profile-ink);--muted:var(--profile-muted);--line:var(--profile-line);--orange:var(--profile-accent);--brand:var(--profile-accent)}
+:root[data-profile-theme="midnight"]{--paper:var(--profile-bg);--paper2:var(--profile-card);--ink:var(--profile-ink);--muted:var(--profile-muted);--line:var(--profile-line);--orange:var(--profile-accent);--brand:var(--profile-accent)}
+.theme-tools{margin-left:auto}
+@media(max-width:520px){.theme-tools>button span{display:none}.topbar{gap:10px}}
