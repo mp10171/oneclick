@@ -81,3 +81,28 @@
 .theme-menu{border-radius:16px;overflow:hidden}
 .theme-menu button{padding:12px 14px}
 @media(max-width:520px){.page{padding-left:15px;padding-right:15px}.cover{height:175px}.profile h1{font-size:34px}.row{min-height:70px}}
+
+/* Homepage and admin finish */
+.announcement{font-size:9px;letter-spacing:.16em}
+.hero-visual{border-radius:46% 46% 18px 18px}
+.product-band,.profile-feature,.contact-section{position:relative;overflow:hidden}
+.product-band:before,.contact-section:before{content:"";position:absolute;width:480px;height:480px;border:1px solid #ffffff12;border-radius:50%;right:-180px;top:-220px;pointer-events:none}
+.work-toolbar{align-items:center}
+.business-card{border-radius:20px;padding:18px}
+.business-card .card-art{border-radius:14px;margin:-18px -18px 18px}
+.business-card .card-emblem{border-radius:20px}
+.business-card .card-meta{padding-top:14px}
+.contact-layout form{border-radius:22px;box-shadow:0 25px 70px #0002}
+.faq-list details{padding:21px 0}
+.footer{border-radius:30px 30px 0 0}
+.login-grid{align-items:center}
+.login-grid>div{max-width:500px}
+.panel-dark{border:1px solid #ffffff12}
+.dash-head{align-items:end}
+.stat{border-radius:12px 12px 0 0}
+.grid .card{border-radius:18px}
+.card-art{border-radius:18px 18px 0 0}
+.drawer{box-shadow:-30px 0 90px #0003}
+.drawer-head{background:var(--paper)}
+.drawer-foot{background:var(--paper2)}
+@media(max-width:650px){.announcement{padding:0 8px}.hero-visual{border-radius:150px 150px 14px 14px}.business-card{padding:16px}.business-card .card-art{margin:-16px -16px 16px}.contact-layout form{border-radius:18px}}
