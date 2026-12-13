@@ -40,6 +40,9 @@ export async function onRequest({ request, env }) {
       phone: str(b.phone, 20), whatsapp: str(b.whatsapp, 20), instagram: str(b.instagram, 300),
       facebook: str(b.facebook, 300), mapUrl: str(b.mapUrl, 500), rateCardUrl: str(b.rateCardUrl, 500),
       website: str(b.website, 300), logoUrl: str(b.logoUrl, 500), themeColor: str(b.themeColor, 20),
+      description: str(b.description, 220),
+      featured: b.featured === true || b.featured === 'on' || b.featured === 'true',
+      showInPortfolio: !(b.showInPortfolio === false || b.showInPortfolio === 'false'),
       active: b.active !== false, updatedAt: new Date().toISOString()
     };
     await KV.put('biz:' + slug, JSON.stringify(cfg));

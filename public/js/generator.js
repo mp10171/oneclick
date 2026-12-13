@@ -45,12 +45,12 @@
   };
 
   const CATS = {
-    salon:      { label: 'Salon / Spa / Beauty', aspects: ['result', 'staff', 'hygiene', 'consult', 'ambience', 'value', 'time'] },
-    gym:        { label: 'Gym / Fitness / Yoga', aspects: ['trainers', 'equipment', 'plan', 'hygiene', 'results', 'motivation', 'value'] },
-    interior:   { label: 'Interior Designer / Architect / Contractor', aspects: ['design', 'material', 'delivery', 'comms', 'finishing', 'budget', 'team'] },
-    restaurant: { label: 'Restaurant / Cafe / Bakery', aspects: ['taste', 'service', 'ambience', 'hygiene', 'portion', 'speed', 'value'] },
-    clinic:     { label: 'Clinic / Doctor / Dental', aspects: ['doctor', 'staff', 'hygiene', 'waiting', 'treatment', 'value'] },
-    generic:    { label: 'Other business', aspects: ['quality', 'staff', 'time', 'comms', 'value', 'pro', 'hygiene'] }
+    salon:      { label: 'Salon / Spa / Beauty', short: 'Salon & beauty', style: 'salon', aspects: ['result', 'staff', 'hygiene', 'consult', 'ambience', 'value', 'time'] },
+    gym:        { label: 'Gym / Fitness / Yoga', short: 'Fitness', style: 'fitness', aspects: ['trainers', 'equipment', 'plan', 'hygiene', 'results', 'motivation', 'value'] },
+    interior:   { label: 'Interior Designer / Architect / Contractor', short: 'Interiors', style: 'interior', aspects: ['design', 'material', 'delivery', 'comms', 'finishing', 'budget', 'team'] },
+    restaurant: { label: 'Restaurant / Cafe / Bakery', short: 'Food & drink', style: 'cafe', aspects: ['taste', 'service', 'ambience', 'hygiene', 'portion', 'speed', 'value'] },
+    clinic:     { label: 'Clinic / Doctor / Dental', short: 'Healthcare', style: 'health', aspects: ['doctor', 'staff', 'hygiene', 'waiting', 'treatment', 'value'] },
+    generic:    { label: 'Other business', short: 'Services', style: 'services', aspects: ['quality', 'staff', 'time', 'comms', 'value', 'pro', 'hygiene'] }
   };
 
   // Templates. {name} {city} {s}=service {a}=aspect {p}=person

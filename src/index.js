@@ -2,6 +2,7 @@
 import { onRequestGet as businessGet } from './api/business.js';
 import { onRequestPost as reviewPost } from './api/review.js';
 import { onRequest as adminApi } from './api/admin.js';
+import { listPublic, getSite, saveSite } from './api/public.js';
 
 export default {
   async fetch(request, env) {
@@ -13,6 +14,9 @@ export default {
       return businessGet({ request, env, params: { slug: decodeURIComponent(m[1]) } });
     if (p === '/api/review' && request.method === 'POST') return reviewPost({ request, env });
     if (p === '/api/admin/businesses') return adminApi({ request, env });
+    if (p === '/api/businesses' && request.method === 'GET') return listPublic({ request, env });
+    if (p === '/api/site' && request.method === 'GET') return getSite({ request, env });
+    if (p === '/api/admin/site' && request.method === 'POST') return saveSite({ request, env });
     if (p.startsWith('/api/')) return Response.json({ error: 'not_found' }, { status: 404 });
 
     // /Admin, /THEHAIRSPACE -> lowercase URL par redirect

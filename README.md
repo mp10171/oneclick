@@ -1,7 +1,12 @@
-# OneClick – Multi-business review pages (Salon, Gym, Interior, Restaurant, Clinic, ...)
+# ONECLICK – Smart QR pages + Google review helper (Salon, Gym, Interior, Restaurant, Clinic, ...)
 
 Ek j app ma ghana business. Dar business nu page: `tamaru-domain.com/<slug>`
 Admin panel: `tamaru-domain.com/admin`
+
+## Pages
+- `/` → ONECLICK portfolio website ("Our work" admin mathi automatic)
+- `/<slug>` → client nu business page + review helper
+- `/admin` → admin console (Clients, QR, Settings, Backup/Restore)
 
 ## Features
 - Business landing page: Instagram, Call, WhatsApp, Facebook, Map, Rate card, Website, Google review

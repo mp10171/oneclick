@@ -4,139 +4,176 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>OneClick – Admin</title>
-<link rel="stylesheet" href="/css/style.css">
+<meta name="theme-color" content="#f5f3ed">
+<title>ONECLICK — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
 <script src="/js/qrcode.min.js"></script>
 <script src="/js/generator.js"></script>
 </head>
 <body>
-<div class="wrap" style="max-width:760px">
-  <h1 style="margin:10px 0 16px">OneClick Admin</h1>
+<header class="header">
+  <a class="logo" href="/" target="_blank"><span class="logo-symbol">s<span>.</span></span><span>ONECLICK<small>ADMIN CONSOLE</small></span></a>
+  <nav class="tabs" id="tabs" hidden>
+    <button class="tab on" data-view="clients">Clients</button>
+    <button class="tab" data-view="settings">Settings</button>
+  </nav>
+  <div class="head-right">
+    <a class="ghost" href="/" target="_blank">View site<span>↗</span></a>
+    <button class="ghost" id="logoutBtn" hidden>Logout</button>
+  </div>
+</header>
 
-  <section class="card" id="loginCard">
-    <div class="field"><label>Admin key</label><input id="key" type="password" placeholder="ADMIN_KEY"></div>
-    <button class="btn" id="loginBtn">Login</button>
-  </section>
+<!-- LOGIN -->
+<section class="login" id="loginView">
+  <div class="wrap login-grid">
+    <div>
+      <div class="eyebrow light"><span>00</span> ADMIN ACCESS</div>
+      <h2 class="big">Welcome<br><em>back.</em></h2>
+      <p>Manage every client page, download QR codes and see how many reviews each business gets — all from one place.</p>
+    </div>
+    <form class="panel-dark" id="loginForm">
+      <div class="form-title">SIGN IN TO CONTINUE <span>↗</span></div>
+      <label>ADMIN KEY<input id="key" type="password" autocomplete="current-password" placeholder="Your ADMIN_KEY" required></label>
+      <button class="button button-lime" type="submit">Enter console <span>↗</span></button>
+      <small>Aa password Cloudflare ma Secret <b>ADMIN_KEY</b> tarike save che.</small>
+    </form>
+  </div>
+</section>
 
-  <div id="panel" hidden>
-    <section class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <h2>Businesses</h2><button class="mini" id="newBtn">+ New business</button>
+<!-- CLIENTS -->
+<main id="clientsView" hidden>
+  <section class="section wrap">
+    <div class="dash-head">
+      <div>
+        <div class="eyebrow"><span>01</span> CLIENT PROFILES</div>
+        <h1 class="big">Your clients,<br><em>connected.</em></h1>
       </div>
-      <table><thead><tr><th>Name</th><th>Link</th><th>Reviews (this month)</th><th></th></tr></thead><tbody id="rows"></tbody></table>
-    </section>
+      <div class="stats">
+        <div class="stat"><b id="stTotal">0</b><span>LIVE PAGES</span></div>
+        <div class="stat"><b class="o" id="stReviews">0</b><span>REVIEWS THIS MONTH</span></div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="search-field"><span>⌕</span><input id="search" type="search" placeholder="Search a client, city or category..."></div>
+      <button class="button button-dark" id="newBtn">New client <span>+</span></button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
 
-    <section class="card" id="formCard" hidden>
-      <h2 id="formTitle">New business</h2>
-      <form id="f">
-        <div class="row">
-          <div class="field"><label>Business name *</label><input name="name" required></div>
-          <div class="field"><label>Slug (URL) *</label><input name="slug" required pattern="[a-z0-9][a-z0-9-]{1,48}" placeholder="thehairspace"><small>yoursite.com/<b>slug</b></small></div>
-        </div>
-        <div class="row">
-          <div class="field"><label>City</label><input name="city" placeholder="Ahmedabad"></div>
-          <div class="field"><label>Category</label><select name="category" id="cat"></select></div>
-        </div>
-        <div class="field"><label>Tagline</label><input name="tagline" placeholder="Premium unisex salon"></div>
-        <div class="field"><label>Services (comma thi alag)</label><input name="services" placeholder="Haircut, Hair Color, Hair Spa, Styling"></div>
-        <div class="field"><label>Staff names (optional, comma thi alag)</label><input name="staff" placeholder="Rahul, Neha"></div>
-        <div class="field"><label>Google review link *</label><input name="googleReviewUrl" placeholder="https://g.page/r/XXXX/review"><small>Google Business Profile → "Ask for reviews" → link copy karo. Athva niche Place ID aapo.</small></div>
-        <div class="field"><label>Google Place ID (optional)</label><input name="placeId" placeholder="ChIJ..."></div>
-        <div class="row">
-          <div class="field"><label>Phone</label><input name="phone" placeholder="9876543210"></div>
-          <div class="field"><label>WhatsApp number</label><input name="whatsapp" placeholder="9876543210"></div>
-        </div>
-        <div class="field"><label>Instagram URL</label><input name="instagram"></div>
-        <div class="field"><label>Facebook URL</label><input name="facebook"></div>
-        <div class="field"><label>Google Maps URL</label><input name="mapUrl"></div>
-        <div class="field"><label>Rate card URL (PDF/image link)</label><input name="rateCardUrl"></div>
-        <div class="field"><label>Website</label><input name="website"></div>
-        <div class="row">
-          <div class="field"><label>Logo URL</label><input name="logoUrl"></div>
-          <div class="field"><label>Theme color</label><input name="themeColor" type="color" value="#0b0b0b"></div>
-        </div>
-        <button class="btn" type="submit">Save</button>
-        <button class="btn ghost" type="button" id="cancelBtn">Cancel</button>
+<!-- SETTINGS -->
+<main id="settingsView" hidden>
+  <section class="section wrap">
+    <div class="eyebrow"><span>02</span> SETTINGS & DATA</div>
+    <h1 class="big">Keep things<br><em>in order.</em></h1>
+    <div class="settings-grid">
+      <form class="box" id="siteForm">
+        <div class="eyebrow"><span>A</span> ONECLICK CONTACT</div>
+        <h3>Website enquiries</h3>
+        <p>Home page na "Send enquiry on WhatsApp" form aa number par message mokalse.</p>
+        <div class="field"><label>WHATSAPP NUMBER</label><input name="whatsappNumber" placeholder="919876543210"><small>Country code sathe, fakt digits. Jem ke <b>91</b>9876543210</small></div>
+        <div class="field"><label>EMAIL (optional)</label><input name="email" type="email"></div>
+        <div class="field"><label>INSTAGRAM (optional)</label><input name="instagram" placeholder="https://instagram.com/..."></div>
+        <button class="button button-dark" type="submit">Save settings <span>↗</span></button>
       </form>
-    </section>
+      <div class="box">
+        <div class="eyebrow"><span>B</span> BACKUP & RESTORE</div>
+        <h3>Your data, safe.</h3>
+        <p>Badha clients ni details ek JSON file ma download karo. Mahine ek vaar backup lo. Restore karvathi file na badha clients fari save thase (same slug hoy to update thase).</p>
+        <div class="btns">
+          <button class="button button-dark" id="backupBtn">Download backup <span>↓</span></button>
+          <label class="button button-line" style="cursor:pointer">Restore from file <span>↑</span><input type="file" id="restoreFile" accept=".json,application/json" hidden></label>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
-    <section class="card" id="qrCard" hidden>
-      <h2 id="qrTitle">QR code</h2>
-      <p class="muted" id="qrLink" style="word-break:break-all"></p>
-      <div id="qrbox"></div>
-      <button class="btn" id="dlQr">Download QR (PNG)</button>
-    </section>
+<!-- EDITOR DRAWER -->
+<div class="shade" id="drawerShade" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Client editor">
+  <div class="drawer-head">
+    <div><div class="eyebrow"><span>✳</span> <span id="drawerKicker">NEW CLIENT</span></div><h2 id="drawerTitle">Create a page</h2></div>
+    <button class="x" id="drawerX" aria-label="Close">×</button>
+  </div>
+  <form class="drawer-body" id="f" novalidate>
+    <div class="fs">
+      <div class="eyebrow"><span>01</span> BASICS</div>
+      <div class="field"><label>BUSINESS NAME *</label><input name="name" required placeholder="The Hair Space"></div>
+      <div class="field"><label>PAGE LINK (SLUG) *</label><input name="slug" required placeholder="thehairspace"><small id="slugHint">Fakt nana akshar, number ane "-"</small></div>
+      <div class="row2">
+        <div class="field"><label>CITY</label><input name="city" placeholder="Ahmedabad"></div>
+        <div class="field"><label>CATEGORY</label><select name="category" id="cat"></select></div>
+      </div>
+      <div class="field"><label>TAGLINE</label><input name="tagline" placeholder="Premium unisex salon" maxlength="120"></div>
+    </div>
+    <div class="fs">
+      <div class="eyebrow"><span>02</span> REVIEW SETUP</div>
+      <div class="field"><label>GOOGLE REVIEW LINK *</label><input name="googleReviewUrl" placeholder="https://g.page/r/XXXX/review"><small>Google Business Profile → <b>Ask for reviews</b> → link copy karo. Athva niche Place ID.</small></div>
+      <div class="field"><label>GOOGLE PLACE ID (optional)</label><input name="placeId" placeholder="ChIJ..."></div>
+      <div class="field"><label>SERVICES (comma thi alag)</label><input name="services" placeholder="Haircut, Hair Color, Hair Spa, Styling"></div>
+      <div class="field"><label>STAFF NAMES (optional)</label><input name="staff" placeholder="Rahul, Neha"></div>
+    </div>
+    <div class="fs">
+      <div class="eyebrow"><span>03</span> CONTACT & LINKS</div>
+      <div class="row2">
+        <div class="field"><label>PHONE</label><input name="phone" inputmode="tel" placeholder="9876543210"></div>
+        <div class="field"><label>WHATSAPP</label><input name="whatsapp" inputmode="tel" placeholder="9876543210"></div>
+      </div>
+      <div class="field"><label>GOOGLE MAPS LINK</label><input name="mapUrl"></div>
+      <div class="field"><label>INSTAGRAM</label><input name="instagram"></div>
+      <div class="field"><label>FACEBOOK</label><input name="facebook"></div>
+      <div class="field"><label>RATE CARD (PDF / image link)</label><input name="rateCardUrl"></div>
+      <div class="field"><label>WEBSITE</label><input name="website"></div>
+    </div>
+    <div class="fs">
+      <div class="eyebrow"><span>04</span> BRAND & PORTFOLIO</div>
+      <div class="field"><label>LOGO URL (square image)</label><input name="logoUrl" placeholder="https://..."></div>
+      <div class="field"><label>BRAND COLOUR</label>
+        <div class="color-row"><input type="color" name="themeColor" value="#20231f" id="themeColor"><span id="swatches" style="display:flex;gap:8px"></span></div>
+      </div>
+      <div class="field"><label>PORTFOLIO DESCRIPTION</label><textarea name="description" rows="2" maxlength="220" placeholder="One line for the ONECLICK website card"></textarea></div>
+      <label class="check"><input type="checkbox" name="showInPortfolio" checked> Show on ONECLICK website ("Our work")</label>
+      <label class="check"><input type="checkbox" name="featured"> Featured client</label>
+    </div>
+  </form>
+  <div class="drawer-foot">
+    <button class="button button-line" type="button" id="cancelBtn">Cancel <span>×</span></button>
+    <button class="button button-dark" type="submit" form="f" id="saveBtn">Save & get QR <span>↗</span></button>
+  </div>
+</aside>
+
+<!-- QR MODAL -->
+<div class="modal" id="qrModal" hidden>
+  <div class="shade" data-close></div>
+  <div class="modal-panel" style="z-index:41">
+    <button class="x" data-close aria-label="Close">×</button>
+    <div class="stand-scene">
+      <div class="acrylic">
+        <div class="acrylic-logo" id="standName">YOUR<span> BRAND</span></div>
+        <div class="acrylic-rule"></div>
+        <div class="acrylic-copy">ONE SCAN.<br><b>EVERYTHING.</b></div>
+        <div class="acrylic-qr" id="qrbox"></div>
+        <div class="acrylic-caption">SCAN · REVIEW · CONNECT <span>✳</span></div>
+      </div>
+    </div>
+    <div class="qr-info">
+      <div class="eyebrow light"><span>✳</span> READY TO PRINT</div>
+      <h2 id="qrTitle">Your <em>QR.</em></h2>
+      <p>Aa QR standee, table tent ke counter sticker par print karo. Ochama ochhi 5×5 cm size rakho.</p>
+      <div class="qr-url" id="qrLink"></div>
+      <div class="qr-btns">
+        <button class="button button-lime" id="dlQr">Download QR (PNG) <span>↓</span></button>
+        <button class="button button-line" id="copyLink">Copy page link <span>⧉</span></button>
+        <a class="button button-line" id="openPage" target="_blank">Open page <span>↗</span></a>
+      </div>
+    </div>
   </div>
 </div>
-<div id="toast"></div>
-<script>
-(function () {
-  const $ = id => document.getElementById(id);
-  let KEY = sessionStorage.getItem('adminKey') || '';
-  let data = [];
-  const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2500); };
-  const api = (method, body, q = '') => fetch('/api/admin/businesses' + q, {
-    method, headers: { 'x-admin-key': KEY, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined
-  }).then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || r.status); return j; });
-
-  Object.entries(ReviewGen.CATS).forEach(([k, v]) => { const o = document.createElement('option'); o.value = k; o.textContent = v.label; $('cat').appendChild(o); });
-
-  async function load() {
-    try { data = (await api('GET')).businesses; } catch (e) { sessionStorage.removeItem('adminKey'); $('loginCard').hidden = false; $('panel').hidden = true; return toast('Login fail: ' + e.message); }
-    sessionStorage.setItem('adminKey', KEY);
-    $('loginCard').hidden = true; $('panel').hidden = false;
-    const tb = $('rows'); tb.innerHTML = '';
-    if (!data.length) tb.innerHTML = '<tr><td colspan="4" class="muted">Haju koi business nathi. "+ New business" dabavo.</td></tr>';
-    data.forEach(b => {
-      const tr = document.createElement('tr');
-      const url = location.origin + '/' + b.slug;
-      tr.innerHTML = `<td><b></b><br><small class="muted"></small></td><td><a target="_blank"></a></td><td>${b.reviewsThisMonth}</td>
-        <td><button class="mini" data-a="edit">Edit</button><button class="mini" data-a="qr">QR</button><button class="mini" data-a="del">Delete</button></td>`;
-      tr.querySelector('b').textContent = b.name; tr.querySelector('small').textContent = (b.city || '') + ' · ' + b.category;
-      const a = tr.querySelector('a'); a.href = url; a.textContent = '/' + b.slug;
-      tr.querySelector('[data-a=edit]').onclick = () => edit(b);
-      tr.querySelector('[data-a=qr]').onclick = () => qr(b);
-      tr.querySelector('[data-a=del]').onclick = async () => { if (!confirm('Delete ' + b.name + '?')) return; await api('DELETE', null, '?slug=' + b.slug); toast('Deleted'); load(); };
-      tb.appendChild(tr);
-    });
-  }
-
-  function edit(b) {
-    const f = $('f'); f.reset();
-    $('formTitle').textContent = b ? 'Edit: ' + b.name : 'New business';
-    if (b) Object.keys(b).forEach(k => { if (f.elements[k]) f.elements[k].value = Array.isArray(b[k]) ? b[k].join(', ') : (b[k] || ''); });
-    if (!f.elements.themeColor.value) f.elements.themeColor.value = '#0b0b0b';
-    f.elements.slug.readOnly = !!b;
-    $('formCard').hidden = false; $('qrCard').hidden = true; $('formCard').scrollIntoView({ behavior: 'smooth' });
-  }
-
-  function qr(b) {
-    const url = location.origin + '/' + b.slug;
-    $('qrTitle').textContent = 'QR: ' + b.name; $('qrLink').textContent = url;
-    $('qrbox').innerHTML = '';
-    new QRCode($('qrbox'), { text: url, width: 320, height: 320, correctLevel: QRCode.CorrectLevel.H });
-    $('dlQr').onclick = () => {
-      const c = $('qrbox').querySelector('canvas'), m = 40;
-      const out = document.createElement('canvas'); out.width = c.width + m * 2; out.height = c.height + m * 2;
-      const x = out.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, out.width, out.height); x.drawImage(c, m, m);
-      const a = document.createElement('a');
-      a.href = out.toDataURL('image/png'); a.download = b.slug + '-qr.png'; a.click();
-    };
-    $('qrCard').hidden = false; $('formCard').hidden = true; $('qrCard').scrollIntoView({ behavior: 'smooth' });
-  }
-
-  $('f').onsubmit = async e => {
-    e.preventDefault();
-    const body = Object.fromEntries(new FormData($('f')).entries());
-    body.slug = body.slug.toLowerCase().trim();
-    try { const r = await api('POST', body); toast('Saved ✅'); $('formCard').hidden = true; await load(); qr(r.business); }
-    catch (err) { toast('Error: ' + err.message); }
-  };
-  $('loginBtn').onclick = () => { KEY = $('key').value.trim(); load(); };
-  $('newBtn').onclick = () => edit(null);
-  $('cancelBtn').onclick = () => { $('formCard').hidden = true; };
-  if (KEY) load();
-})();
-</script>
+<div id="qrHidden" class="hidden-qr"></div>
+<div id="toast" role="status"></div>
+<script src="/js/admin.js"></script>
 </body>
 </html>
