@@ -1,90 +1,89 @@
 # ONECLICK – Smart QR pages + Google review helper (Salon, Gym, Interior, Restaurant, Clinic, ...)
 
-Ek j app ma ghana business. Dar business nu page: `tamaru-domain.com/<slug>`
-Admin panel: `tamaru-domain.com/admin`
+Many businesses in one app. Each business gets its own page: `your-domain.com/<slug>`
+Admin panel: `your-domain.com/admin`
 
 ## Pages
-- `/` → ONECLICK portfolio website ("Our work" admin mathi automatic)
-- `/<slug>` → client nu business page + review helper
+- `/` → ONECLICK portfolio website ("Our work" is filled automatically from the admin)
+- `/<slug>` → the client's business page + review helper
 - `/admin` → admin console (Clients, QR, Settings, Backup/Restore)
 
 ## Features
-- Business landing page: Instagram, Call, WhatsApp, Facebook, Map, Rate card, Website, Google review
-- Quick appointment → WhatsApp par booking message
-- Review draft: rating + service + "shu gamyu" + staff + language (English, हिन्दी, ગુજરાતી, Hinglish, Gujlish)
-- Duplicate protection: je draft ekvar copy thayo hoy e te business mate fari suggest nahi thay (server + phone banne jagyae check)
-- Category mujab options: salon, gym, interior, restaurant, clinic, generic
-- 1-3 star par owner ne private WhatsApp feedback no option pan male (Google review no option pan chalu j rahe)
-- Admin: business add/edit/delete, QR code download, aa mahine ketla reviews copy thaya
+- Business landing page: Rate card, AI Google Review, Instagram, Facebook, Map, Call, WhatsApp, Website, Google reviews
+- Quick appointment → booking message on WhatsApp
+- Review draft: rating + service + "what you liked" + staff + language (English, हिन्दी, ગુજરાતી, Hinglish, Gujlish)
+- Duplicate protection: a draft that has been copied once is never suggested again for that business (checked on both the server and the phone)
+- Options by category: salon, gym, interior, restaurant, clinic, generic
+- For 1-3 stars, customers also get the option to send private feedback to the owner on WhatsApp (the Google review option stays available too)
+- Admin: add/edit/delete businesses, download QR codes and standee PDFs, see how many reviews were copied this month
 
 ## Folder
 ```
 public/            pages (app.html, admin.html, js, css)
 src/               Cloudflare Worker (APIs + routing)
 lib/shared.js      helper code
-wrangler.toml      Cloudflare settings (KV id ahiya)
+wrangler.toml      Cloudflare settings (KV id is here)
 seed/              sample business JSON
 ```
 
-## LIVE (GitHub thi automatic)
-GitHub `main` branch par push thay etle Cloudflare Worker `oneclick` automatic deploy thay che.
+## Live
+Live URL: https://oneclick.mp10171.workers.dev
+If Cloudflare Builds is connected to GitHub, every push to the `main` branch deploys the `oneclick` Worker automatically.
 Admin password: Cloudflare → Workers & Pages → oneclick → Settings → Variables and Secrets → Secret `ADMIN_KEY`.
 
-## Manual deploy (terminal thi, optional)
+## Manual deploy (from a terminal)
 
-**Jaruri:** Computer par Node.js 18+ (https://nodejs.org) ane Cloudflare account.
+**Requirements:** Node.js 18+ (https://nodejs.org) on your computer and a Cloudflare account.
 
-1. Zip extract karo, terminal ma folder kholo:
+1. Get the code and open the folder in a terminal:
    ```
+   git clone https://github.com/mp10171/oneclick
    cd oneclick
    npm install
    ```
-2. Cloudflare login:
+2. Log in to Cloudflare:
    ```
    npx wrangler login
    ```
-3. KV database banavo:
+3. KV database (only for a brand-new setup; this project already has one in `wrangler.toml`):
    ```
    npx wrangler kv namespace create REVIEW_KV
    ```
-   Output ma `id = "xxxx..."` aavse. E id `wrangler.toml` ma `PASTE_YOUR_KV_ID_HERE` ni jagyae paste karo.
-4. Pages project banavo (ek j vaar):
-   ```
-   # (Worker mate aa step ni jarur nathi)
-   ```
-5. Admin password set karo (strong rakho):
+   The output shows `id = "xxxx..."`. Paste that id into `wrangler.toml` as the `id` of `REVIEW_KV`.
+4. Set the admin password (only for a brand-new setup; use a strong one):
    ```
    npx wrangler secret put ADMIN_KEY
    ```
-6. Deploy:
+5. Deploy:
    ```
    npx wrangler deploy
    ```
-   Link malse: `https://oneclick.pages.dev` (jo e naam pehlathi koi e lidhelu hoy to Cloudflare `oneclick-xxxx.pages.dev` jevu naam aapse, ena par j aagal na steps karo)
-7. `https://oneclick.pages.dev/admin` kholo → ADMIN_KEY nakho → **+ New business** → details bharo → Save → QR download karo.
-8. Client nu page: `https://oneclick.pages.dev/<slug>`
+   Wrangler prints the live link, e.g. `https://oneclick.<your-subdomain>.workers.dev`.
+6. Open `/admin` on that link → enter the ADMIN_KEY → **+ New business** → fill in the details → Save → download the QR / standee PDF.
+7. The client's page: `https://oneclick.<your-subdomain>.workers.dev/<slug>`
 
-### Google review link kya thi male?
-Google Business Profile (google.com/business) → **Ask for reviews / Get more reviews** → link copy karo (`https://g.page/r/.../review`).
-Athva Place ID: https://developers.google.com/maps/documentation/places/web-service/place-id
+### Where do I get the Google review link?
+Google Business Profile (google.com/business) → **Ask for reviews / Get more reviews** → copy the link (`https://g.page/r/.../review`).
+Or use the Place ID: https://developers.google.com/maps/documentation/places/web-service/place-id
 
 ### Custom domain (optional)
-Cloudflare Dashboard → Workers & Pages → oneclick → Custom domains → `review.tamaru-domain.com` umero.
+Cloudflare Dashboard → Workers & Pages → oneclick → Settings → Domains & Routes → add e.g. `review.your-domain.com`.
 
-### Code badlya pachi update
+### Updating after code changes
 ```
+git pull
 npx wrangler deploy
 ```
 
 ### Local testing
 ```
-cp .dev.vars.example .dev.vars     # ADMIN_KEY local mate
-npm run dev                        # http://localhost:8788/admin
+cp .dev.vars.example .dev.vars     # local ADMIN_KEY
+npm run dev                        # http://localhost:8787/admin
 ```
 
-## Navo business type umervo
-`public/js/generator.js` ma `CATS` ma navi category ane `A` ma nava aspects (5 language ma) umero.
+## Adding a new business type
+In `public/js/generator.js`, add the new category to `CATS` and its new aspects to `A` (in all 5 languages).
 
-## Mahatva ni vaat (Google policy)
-- Review fakt real customer j lakhe, draft edit kari shake.
-- Reviews mate discount/gift na aapo, ane fakt khush customer ne j Google par na mokalo (review gating). Aa app ma badha rating mate Google option chalu j che.
+## Important (Google policy)
+- Only real customers should write reviews; they can edit the draft.
+- Don't give discounts or gifts for reviews, and don't send only happy customers to Google (review gating). This app keeps the Google option open for every rating.

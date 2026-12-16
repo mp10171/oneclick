@@ -16,7 +16,7 @@
   async function api(path, method = 'GET', body) {
     const r = await fetch(path, { method, headers: { 'x-admin-key': KEY, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
     const j = await r.json().catch(() => ({}));
-    if (r.status === 401) { logout(); throw new Error('Password khotu che'); }
+    if (r.status === 401) { logout(); throw new Error('Wrong password'); }
     if (!r.ok) throw new Error(j.error || 'Error ' + r.status);
     return j;
   }
@@ -55,7 +55,7 @@
     const list = data.filter(b => [b.name, b.slug, b.city, cat(b.category).short].join(' ').toLowerCase().includes(q));
     const grid = $('grid');
     if (!data.length) {
-      grid.innerHTML = `<div class="empty"><h3>No clients yet.</h3><p>Tamaro pehlo client umero — page ane QR 1 minute ma taiyar.</p><br><button class="button button-dark" onclick="document.getElementById('newBtn').click()">Add first client <span>+</span></button></div>`;
+      grid.innerHTML = `<div class="empty"><h3>No clients yet.</h3><p>Add your first client — page and QR ready in 1 minute.</p><br><button class="button button-dark" onclick="document.getElementById('newBtn').click()">Add first client <span>+</span></button></div>`;
       return;
     }
     grid.innerHTML = list.map(b => `
@@ -76,7 +76,7 @@
           <a href="/${esc(b.slug)}" target="_blank">OPEN</a>
           <button data-a="del" data-s="${esc(b.slug)}">DELETE</button>
         </div>
-      </article>`).join('') || `<div class="empty"><h3>No matches.</h3><p>Biju search try karo.</p></div>`;
+      </article>`).join('') || `<div class="empty"><h3>No matches.</h3><p>Try a different search.</p></div>`;
   }
   $('search').oninput = renderClients;
   $('grid').onclick = async e => {
@@ -85,7 +85,7 @@
     if (btn.dataset.a === 'edit') openEditor(b);
     if (btn.dataset.a === 'qr') openQr(b);
     if (btn.dataset.a === 'del') {
-      if (!confirm(`"${b.name}" delete karvu che? Aa page band thai jase.`)) return;
+      if (!confirm(`Delete "${b.name}"? This page will stop working.`)) return;
       try { await api('/api/admin/businesses?slug=' + encodeURIComponent(b.slug), 'DELETE'); toast('Deleted'); loadClients(); }
       catch (err) { toast(err.message, true); }
     }
@@ -123,14 +123,14 @@
     const body = Object.fromEntries(new FormData(F).entries());
     body.showInPortfolio = F.elements.showInPortfolio.checked;
     body.featured = F.elements.featured.checked;
-    if (!body.name.trim()) return toast('Business name jaruri che', true);
-    if (!/^[a-z0-9][a-z0-9-]{1,48}$/.test(body.slug)) return toast('Slug ma fakt a-z, 0-9 ane - (2 akshar thi vadhu)', true);
-    if (!body.googleReviewUrl.trim() && !body.placeId.trim()) return toast('Google review link athva Place ID jaruri che', true);
-    if (!editing && data.some(x => x.slug === body.slug)) return toast('Aa slug pehlathi vaprayelo che', true);
+    if (!body.name.trim()) return toast('Business name is required', true);
+    if (!/^[a-z0-9][a-z0-9-]{1,48}$/.test(body.slug)) return toast('Slug can only use a-z, 0-9 and - (at least 2 characters)', true);
+    if (!body.googleReviewUrl.trim() && !body.placeId.trim()) return toast('Google review link or Place ID is required', true);
+    if (!editing && data.some(x => x.slug === body.slug)) return toast('This slug is already in use', true);
     $('saveBtn').disabled = true;
     try {
       const r = await api('/api/admin/businesses', 'POST', body);
-      toast('Saved ✓ · Standee PDF download karo'); closeEditor(); await loadClients();
+      toast('Saved ✓ · Download the standee PDF'); closeEditor(); await loadClients();
       openQr(data.find(x => x.slug === r.business.slug) || r.business);
     } catch (err) { toast(err.message, true); }
     finally { $('saveBtn').disabled = false; }
@@ -219,7 +219,7 @@
   }
   $('dlPdf').onclick = () => { try { makeStandeePdf(qrFor); toast('Standee PDF downloaded ✓'); } catch (err) { toast('PDF error: ' + err.message, true); } };
 
-  $('copyLink').onclick = () => { navigator.clipboard?.writeText(pageUrl(qrFor.slug)).then(() => toast('Link copied ✓'), () => toast('Copy na thayu', true)); };
+  $('copyLink').onclick = () => { navigator.clipboard?.writeText(pageUrl(qrFor.slug)).then(() => toast('Link copied ✓'), () => toast('Could not copy', true)); };
 
   // ---------- settings ----------
   async function loadSite() {
@@ -243,10 +243,10 @@
   };
   $('restoreFile').onchange = async e => {
     const file = e.target.files[0]; e.target.value = ''; if (!file) return;
-    let j; try { j = JSON.parse(await file.text()); } catch (err) { return toast('File valid JSON nathi', true); }
+    let j; try { j = JSON.parse(await file.text()); } catch (err) { return toast('File is not valid JSON', true); }
     const list = Array.isArray(j) ? j : j.businesses;
-    if (!Array.isArray(list) || !list.length) return toast('File ma koi client nathi', true);
-    if (!confirm(`${list.length} clients restore karva che? Same slug vala update thase.`)) return;
+    if (!Array.isArray(list) || !list.length) return toast('No clients found in file', true);
+    if (!confirm(`Restore ${list.length} clients? Clients with the same slug will be updated.`)) return;
     let ok = 0, fail = 0;
     for (const b of list) { try { await api('/api/admin/businesses', 'POST', b); ok++; } catch (err) { fail++; } }
     if (j.site) { try { await api('/api/admin/site', 'POST', j.site); } catch (err) {} }

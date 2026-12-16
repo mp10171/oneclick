@@ -29,10 +29,10 @@ export async function onRequest({ request, env }) {
   if (request.method === 'POST') {
     let b; try { b = await request.json(); } catch (e) { return json({ error: 'bad_json' }, 400); }
     const slug = str(b.slug, 50).toLowerCase();
-    if (['admin', 'app', 'index', 'api', 'js', 'css'].includes(slug)) return json({ error: 'Aa slug reserved che, biju naam rakho' }, 400);
-    if (!SLUG_RE.test(slug)) return json({ error: 'Slug ma fakt a-z, 0-9 ane - vapro (2-50 akshar)' }, 400);
-    if (!str(b.name)) return json({ error: 'Business name jaruri che' }, 400);
-    if (!str(b.googleReviewUrl) && !str(b.placeId)) return json({ error: 'Google review link athva Place ID jaruri che' }, 400);
+    if (['admin', 'app', 'index', 'api', 'js', 'css'].includes(slug)) return json({ error: 'This slug is reserved, choose another name' }, 400);
+    if (!SLUG_RE.test(slug)) return json({ error: 'Slug can only use a-z, 0-9 and - (2-50 characters)' }, 400);
+    if (!str(b.name)) return json({ error: 'Business name is required' }, 400);
+    if (!str(b.googleReviewUrl) && !str(b.placeId)) return json({ error: 'Google review link or Place ID is required' }, 400);
     const cfg = {
       slug, name: str(b.name, 80), city: str(b.city, 60), tagline: str(b.tagline, 120),
       category: str(b.category, 20) || 'generic', services: list(b.services), staff: list(b.staff),

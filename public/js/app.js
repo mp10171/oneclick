@@ -81,12 +81,12 @@
     num($('apptCard'));
 
     const L = $('links');
-    // Order: AI Google Review, Instagram, Facebook, Find us, Rate card, Call, WhatsApp, Website, Google reviews
+    // Order: Rate card, AI Google Review, Instagram, Facebook, Find us, Call, WhatsApp, Website, Google reviews
+    if (b.rateCardUrl) L.append(row('≡', 'Rate card', 'See services & prices', b.rateCardUrl));
     if (rv) L.append(row('brand:google', 'AI Google Review', 'AI draft · 5 languages · 30 sec', null, openReview, true));
     if (b.instagram) L.append(row('brand:instagram', 'Instagram', 'Follow along', b.instagram));
     if (b.facebook) L.append(row('brand:facebook', 'Facebook', 'Like our page', b.facebook));
     if (b.mapUrl) L.append(row('brand:maps', 'Find us', 'Get directions', b.mapUrl));
-    if (b.rateCardUrl) L.append(row('≡', 'Rate card', 'See services & prices', b.rateCardUrl));
     if (b.phone) L.append(row('☏', 'Call', b.phone, telLink(b.phone)));
     if (b.whatsapp) L.append(row('brand:whatsapp', 'WhatsApp', 'Chat with us', waLink(b.whatsapp)));
     if (b.website) L.append(row('◍', 'Website', 'Visit our site', b.website));
@@ -149,7 +149,7 @@
     const box = $('aspChips'); box.innerHTML = '';
     cat.aspects.forEach(k => box.appendChild(chip(G.ASPECTS[k].label, st.aspects.includes(k), e => {
       if (st.aspects.includes(k)) st.aspects = st.aspects.filter(x => x !== k);
-      else { if (st.aspects.length >= 3) return toast('Maximum 3 select kari shako'); st.aspects.push(k); }
+      else { if (st.aspects.length >= 3) return toast('You can select up to 3'); st.aspects.push(k); }
       e.target.classList.toggle('on', st.aspects.includes(k)); refresh();
     })));
   }
@@ -198,7 +198,7 @@
     if (!(navigator.sendBeacon && navigator.sendBeacon('/api/review', new Blob([body], { type: 'application/json' }))))
       fetch('/api/review', { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: true }).catch(() => {});
     saveLocal(text);
-    toast('✓ Review copy thai gayo! Google ma paste karo');
+    toast('✓ Review copied! Paste it on Google');
     const url = reviewUrl(st.biz);
     const w = window.open(url, '_blank');
     if (!w) setTimeout(() => { location.href = url; }, 600);

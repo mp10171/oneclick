@@ -38,7 +38,7 @@
       <div class="form-title">SIGN IN TO CONTINUE <span>↗</span></div>
       <label>ADMIN KEY<input id="key" type="password" autocomplete="current-password" placeholder="Your ADMIN_KEY" required></label>
       <button class="button button-lime" type="submit">Enter console <span>↗</span></button>
-      <small>Aa password Cloudflare ma Secret <b>ADMIN_KEY</b> tarike save che.</small>
+      <small>This password is saved in Cloudflare as the Secret <b>ADMIN_KEY</b>.</small>
     </form>
   </div>
 </section>
@@ -73,8 +73,8 @@
       <form class="box" id="siteForm">
         <div class="eyebrow"><span>A</span> ONECLICK CONTACT</div>
         <h3>Website enquiries</h3>
-        <p>Home page na "Send enquiry on WhatsApp" form aa number par message mokalse.</p>
-        <div class="field"><label>WHATSAPP NUMBER</label><input name="whatsappNumber" placeholder="919876543210"><small>Country code sathe, fakt digits. Jem ke <b>91</b>9876543210</small></div>
+        <p>The home page "Send enquiry on WhatsApp" form sends messages to this number.</p>
+        <div class="field"><label>WHATSAPP NUMBER</label><input name="whatsappNumber" placeholder="919876543210"><small>Digits only, with country code. For example <b>91</b>9876543210</small></div>
         <div class="field"><label>EMAIL (optional)</label><input name="email" type="email"></div>
         <div class="field"><label>INSTAGRAM (optional)</label><input name="instagram" placeholder="https://instagram.com/..."></div>
         <button class="button button-dark" type="submit">Save settings <span>↗</span></button>
@@ -82,7 +82,7 @@
       <div class="box">
         <div class="eyebrow"><span>B</span> BACKUP & RESTORE</div>
         <h3>Your data, safe.</h3>
-        <p>Badha clients ni details ek JSON file ma download karo. Mahine ek vaar backup lo. Restore karvathi file na badha clients fari save thase (same slug hoy to update thase).</p>
+        <p>Download all client details as one JSON file. Take a backup once a month. Restoring saves every client in the file again (clients with the same slug are updated).</p>
         <div class="btns">
           <button class="button button-dark" id="backupBtn">Download backup <span>↓</span></button>
           <label class="button button-line" style="cursor:pointer">Restore from file <span>↑</span><input type="file" id="restoreFile" accept=".json,application/json" hidden></label>
@@ -112,9 +112,9 @@
     </div>
     <div class="fs">
       <div class="eyebrow"><span>02</span> REVIEW SETUP</div>
-      <div class="field"><label>GOOGLE REVIEW LINK *</label><input name="googleReviewUrl" placeholder="https://g.page/r/XXXX/review"><small>Google Business Profile → <b>Ask for reviews</b> → link copy karo. Athva niche Place ID.</small></div>
+      <div class="field"><label>GOOGLE REVIEW LINK *</label><input name="googleReviewUrl" placeholder="https://g.page/r/XXXX/review"><small>Google Business Profile → <b>Ask for reviews</b> → copy the link. Or use the Place ID below.</small></div>
       <div class="field"><label>GOOGLE PLACE ID (optional)</label><input name="placeId" placeholder="ChIJ..."></div>
-      <div class="field"><label>SERVICES (comma thi alag)</label><input name="services" placeholder="Haircut, Hair Color, Hair Spa, Styling"></div>
+      <div class="field"><label>SERVICES (comma separated)</label><input name="services" placeholder="Haircut, Hair Color, Hair Spa, Styling"></div>
       <div class="field"><label>STAFF NAMES (optional)</label><input name="staff" placeholder="Rahul, Neha"></div>
     </div>
     <div class="fs">
@@ -163,7 +163,7 @@
     <div class="qr-info">
       <div class="eyebrow light"><span>✳</span> READY TO PRINT</div>
       <h2 id="qrTitle">Your <em>QR.</em></h2>
-      <p>Standee PDF (A5) sidhu print mate taiyar che. Fakt QR joie to PNG download karo. Ochama ochhi 5×5 cm size rakho.</p>
+      <p>The standee PDF (A5) is ready to print. If you only need the QR code, download the PNG. Print it at least 5×5 cm.</p>
       <div class="qr-url" id="qrLink"></div>
       <div class="qr-btns">
         <button class="button button-lime" id="dlPdf">Download standee (PDF) <span>↓</span></button>
