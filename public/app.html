@@ -7,7 +7,7 @@
 <title>Loading…</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/app.css"><link rel="stylesheet" href="/css/refresh.css">
+<link rel="stylesheet" href="/css/app.css"><link rel="stylesheet" href="/css/refresh.css"><link rel="stylesheet" href="/css/business.css">
 <script src="/js/generator.js" defer></script>
 <script src="/js/app.js" defer></script>
 </head>
@@ -18,11 +18,13 @@
   <div id="notfound" class="center" hidden><h2>Page not <em>found.</em></h2><p>This business page is not available.</p><p><a href="/" style="color:var(--orange);font-weight:700">Go to ONECLICK ↗</a></p></div>
 
   <main id="app" hidden>
-    <header class="profile">
-      <div class="cover" id="cover"><span class="cover-chip" id="coverChip"></span><span class="cover-mark">SCAN · CONNECT ✳</span></div>
-      <div class="avatar" id="logo"></div>
+    <header class="hero" id="hero">
+      <div class="hero-top"><span class="cover-chip" id="coverChip"></span><span class="cover-mark">SCAN · CONNECT ✳</span></div>
+      <div class="hero-id">
+        <div class="avatar" id="logo"></div>
+        <p class="kicker" id="bizMeta"></p>
+      </div>
       <h1 id="bizName"></h1>
-      <p class="kicker" id="bizMeta"></p>
       <p class="tagline" id="tagline"></p>
       <div class="actions" id="primaryActions"></div>
     </header>
@@ -35,6 +37,11 @@
     <section class="block" id="linksCard">
       <div class="eyebrow"><span class="num"></span> EVERYTHING IN ONE PLACE</div>
       <div class="rows" id="links"></div>
+    </section>
+
+    <section class="block" id="aboutCard" hidden>
+      <div class="eyebrow"><span class="num"></span> ABOUT</div>
+      <p class="about" id="about"></p>
     </section>
 
     <section class="review" id="reviewCard" hidden>
@@ -69,7 +76,7 @@
       <button class="btn btn-ghost" id="newDraft" disabled>Show another draft <span>↻</span></button>
       <p class="note">✓ <b>Keep it genuine:</b> remove any line that doesn't match your real visit.</p>
       <button class="btn btn-lime" id="copyBtn" disabled>Copy review &amp; open Google <span>↗</span></button>
-      <a class="btn btn-ghost" id="privateFb" hidden>Owner ne private feedback mokalo <span>↗</span></a>
+      <a class="btn btn-ghost" id="privateFb" hidden>Send private feedback to the owner <span>↗</span></a>
     </section>
 
     <footer class="powered"><a href="/">POWERED BY <b>ONECLICK</b> <span>↗</span></a></footer>

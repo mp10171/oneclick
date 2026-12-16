@@ -23,8 +23,16 @@
   }
   const BRAND_ICONS = {whatsapp:'https://cdn.simpleicons.org/whatsapp/25D366',instagram:'https://cdn.simpleicons.org/instagram/E4405F',facebook:'https://cdn.simpleicons.org/facebook/0866FF',google:'https://cdn.simpleicons.org/google/4285F4',maps:'https://cdn.simpleicons.org/googlemaps/4285F4'};
   const BRAND_FALLBACK = {whatsapp:'✆',instagram:'◎',facebook:'f',google:'G',maps:'⌖'};
-  function brandMark(name){const src=BRAND_ICONS[name];if(!src)return null;const img=el('img','brand-mark-icon');img.src=src;img.alt=name;img.loading='lazy';img.onerror=()=>img.replaceWith(BRAND_FALLBACK[name]||'↗');return img;}
+  function brandMark(name){const src=BRAND_ICONS[name];if(!src)return null;const img=el('img','brand-mark-icon');img.src=src;img.alt=name;img.loading='lazy';img.onerror=()=>img.replaceWith(el('span','brand-fallback',BRAND_FALLBACK[name]||'↗'));return img;}
   function setupThemes(){const key='oneclick-theme:'+slug;const apply=theme=>{if(theme==='brand')document.documentElement.removeAttribute('data-profile-theme');else document.documentElement.dataset.profileTheme=theme;localStorage.setItem(key,theme);};apply(localStorage.getItem(key)||'brand');const trigger=$('themeToggle'),menu=$('themeMenu');if(!trigger||!menu)return;trigger.onclick=()=>{menu.hidden=!menu.hidden;};menu.querySelectorAll('[data-profile-theme]').forEach(btn=>btn.onclick=()=>{apply(btn.dataset.profileTheme);menu.hidden=true;});document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!trigger.contains(e.target))menu.hidden=true;});}
+  // Business colour drives the page accent; very dark or invalid colours fall back to ONECLICK orange.
+  function setAccent(c) {
+    const m = /^#([0-9a-f]{6})$/i.exec((c || '').trim()); if (!m) return;
+    const [r, g, bl] = [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+    const lum = .2126 * r + .7152 * g + .0722 * bl; if (lum < .03) return;
+    const root = document.documentElement.style;
+    root.setProperty('--accent', c); root.setProperty('--on-accent', lum > .4 ? '#141613' : '#ffffff');
+  }
   function row(icon, title, sub, href, onClick, hl) {
     const a = el(href ? 'a' : 'button', 'row' + (hl ? ' hl' : ''));
     if (href) { a.href = href; if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; } }
@@ -50,12 +58,9 @@
     const b = st.biz, cat = G.CATS[b.category] || G.CATS.generic, rv = reviewUrl(b);
     document.title = b.name + (b.city ? ' – ' + b.city : '');
     $('loading').hidden = true; $('app').hidden = false;
-    if (b.themeColor && !['#0b0b0b', '#20231f', '#000000'].includes(b.themeColor.toLowerCase())) {
-      $('cover').style.background = `linear-gradient(135deg, ${b.themeColor}, ${b.themeColor}99)`;
-      $('logo').style.background = b.themeColor;
-    }
+    setAccent(b.themeColor);
     $('coverChip').textContent = cat.short.toUpperCase();
-    if (b.logoUrl) { const img = el('img'); img.alt = ''; img.src = b.logoUrl; $('logo').appendChild(img); }
+    if (b.logoUrl) { const img = el('img'); img.alt = b.name + ' logo'; img.onerror = () => { img.remove(); $('logo').textContent = initials(b.name) || '1C'; }; img.src = b.logoUrl; $('logo').appendChild(img); }
     else $('logo').textContent = initials(b.name) || '1C';
     $('bizName').textContent = b.name;
     $('bizMeta').innerHTML = '';
@@ -82,8 +87,10 @@
 
     const L = $('links');
     // Order: Rate card, AI Google Review, Instagram, Facebook, Find us, Call, WhatsApp, Website, Google reviews
-    if (b.rateCardUrl) L.append(row('≡', 'Rate card', 'See services & prices', b.rateCardUrl));
-    if (rv) L.append(row('brand:google', 'AI Google Review', 'AI draft · 5 languages · 30 sec', null, openReview, true));
+    const rate = b.rateCardUrl ? row('≡', 'Rate card', 'See services & prices', b.rateCardUrl) : null;
+    const ai = rv ? row('brand:google', 'AI Google Review', 'AI draft · 5 languages · 30 sec', null, openReview, true) : null;
+    if (rate && ai) { rate.classList.add('tile'); ai.classList.add('tile'); }
+    [rate, ai].forEach(r => r && L.append(r));
     if (b.instagram) L.append(row('brand:instagram', 'Instagram', 'Follow along', b.instagram));
     if (b.facebook) L.append(row('brand:facebook', 'Facebook', 'Like our page', b.facebook));
     if (b.mapUrl) L.append(row('brand:maps', 'Find us', 'Get directions', b.mapUrl));
@@ -93,6 +100,8 @@
     if (rv) L.append(row('brand:google', 'Google reviews', 'Write directly on Google', rv));
     $('linksCard').hidden = !L.children.length;
     num($('linksCard'));
+    if (b.description) { $('about').textContent = b.description; $('aboutCard').hidden = false; }
+    num($('aboutCard'));
     if (rv) num($('reviewCard'), true);
 
     // bottom bar
