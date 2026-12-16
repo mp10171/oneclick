@@ -95,3 +95,83 @@ document.getElementById("menu-toggle").addEventListener("click", () => document.
 document.querySelectorAll("#main-nav a").forEach(a => a.addEventListener("click", () => document.getElementById("main-nav").classList.remove("open")));
 loadSite();
 loadBusinesses();
+
+/* ONECLICK signature UX: scroll state, reveal, active navigation and subtle depth. */
+(() => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const header = document.querySelector(".header");
+  const progress = document.querySelector("#oc-progress span");
+  const topButton = document.getElementById("oc-top");
+  const navLinks = [...document.querySelectorAll('#main-nav a[href^="#"]')];
+  let ticking = false;
+
+  const updateScroll = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const y = window.scrollY;
+    if (progress) progress.style.width = `${max > 0 ? (y / max) * 100 : 0}%`;
+    header?.classList.toggle("is-scrolled", y > 24);
+    topButton?.classList.toggle("is-visible", y > 600);
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!ticking) { requestAnimationFrame(updateScroll); ticking = true; }
+  }, { passive: true });
+  updateScroll();
+
+  topButton?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
+
+  // Reveal content as it enters the viewport; content remains visible without JS.
+  const revealTargets = document.querySelectorAll(
+    ".intro-main,.benefit,.product-copy,.product-art,.work-heading,.work-toolbar,.profile-copy,.phone-wrap,.process-head,.steps article,.contact-layout > div,.contact-layout form,.faq-layout > *"
+  );
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+    revealTargets.forEach((el, i) => {
+      el.classList.add("oc-reveal");
+      if (i % 4) el.dataset.delay = String(i % 4);
+      revealObserver.observe(el);
+    });
+  }
+
+  // Keep the current section reflected in the desktop navigation.
+  if ("IntersectionObserver" in window) {
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(a => a.classList.toggle("is-active", a.getAttribute("href") === `#${entry.target.id}`));
+      });
+    }, { rootMargin: "-28% 0px -62% 0px" });
+    sections.forEach(section => sectionObserver.observe(section));
+  }
+
+  // A restrained spotlight follows the pointer only on fine-pointer devices.
+  const heroVisual = document.querySelector(".hero-visual");
+  if (heroVisual && matchMedia("(hover: hover) and (pointer: fine)").matches && !reduceMotion) {
+    heroVisual.addEventListener("pointermove", e => {
+      const r = heroVisual.getBoundingClientRect();
+      heroVisual.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+      heroVisual.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+    });
+    heroVisual.addEventListener("pointerleave", () => {
+      heroVisual.style.setProperty("--mx", "50%");
+      heroVisual.style.setProperty("--my", "45%");
+    });
+  }
+
+  // Mobile menu accessibility state.
+  const menuButton = document.getElementById("menu-toggle");
+  const nav = document.getElementById("main-nav");
+  if (menuButton && nav) {
+    menuButton.setAttribute("aria-controls", "main-nav");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.addEventListener("click", () => menuButton.setAttribute("aria-expanded", String(nav.classList.contains("open"))));
+    nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menuButton.setAttribute("aria-expanded", "false")));
+  }
+})();
