@@ -1,0 +1,187 @@
+/* ONECLICK — smooth dark theme for the home page.
+   Black canvas, lime accent, pill badges, rounded glass cards, one button style.
+   Scoped to body.smooth so it only affects pages that opt in. */
+body.smooth{
+  --bg:#050605;--bg2:#0b0d0b;--card:#101210;--card2:#151815;
+  --stroke:#ffffff14;--stroke2:#ffffff26;--text:#f3f5ee;--muted:#9da394;--soft:#c9cec0;
+  --accent:#d9f27b;--accent-ink:#11160c;--orange:#f0784f;
+  --r:22px;--ease:cubic-bezier(.2,.7,.2,1);
+  background:var(--bg);color:var(--text);font-family:var(--body)
+}
+body.smooth:before{content:"";position:fixed;inset:-20vh -10vw auto;height:80vh;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 55% at 50% 0%,#d9f27b1c,transparent 70%),radial-gradient(35% 40% at 85% 10%,#f0784f14,transparent 70%)}
+body.smooth ::selection{background:var(--accent);color:var(--accent-ink)}
+
+/* Progress line + announcement */
+body.smooth #oc-progress span{background:var(--accent);box-shadow:0 0 14px #d9f27b80}
+body.smooth .announcement{background:transparent;color:var(--muted);border-bottom:1px solid var(--stroke)}
+body.smooth .announcement a{color:var(--accent)}
+
+/* Floating glass header */
+body.smooth .header{top:12px;width:min(1200px,calc(100% - 24px));height:68px;margin:12px auto 0;padding:0 12px 0 16px;
+  background:#0b0c0bcc;border:1px solid var(--stroke);border-radius:20px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 40px #0008}
+body.smooth .header.is-scrolled{height:62px}
+body.smooth .logo{color:var(--text)}
+body.smooth .logo small{color:var(--muted)}
+body.smooth .header nav{color:var(--muted);font-weight:500}
+body.smooth .header nav a{position:relative;transition:color .25s}
+body.smooth .header nav a:hover,body.smooth .header nav a.is-active{color:var(--text)}
+body.smooth .header nav a:after{background:var(--accent)}
+body.smooth .header nav a.is-active:before{content:"";position:absolute;left:-12px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--accent)}
+body.smooth .menu-toggle{color:var(--text);width:42px;height:42px;border:1px solid var(--stroke2);border-radius:12px;background:#ffffff08}
+
+/* One button style: lime pill with soft glow */
+body.smooth .nav-cta,body.smooth .button-dark,body.smooth .button-lime{background:var(--accent);color:var(--accent-ink);border:0;border-radius:14px;font-weight:700;
+  box-shadow:0 0 0 1px #d9f27b55,0 10px 30px #d9f27b2b;transition:transform .25s var(--ease),box-shadow .25s}
+body.smooth .nav-cta span,body.smooth .button-dark span,body.smooth .button-lime span{color:var(--accent-ink)}
+body.smooth .nav-cta:hover,body.smooth .button-dark:hover,body.smooth .button-lime:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #d9f27b88,0 16px 40px #d9f27b40}
+body.smooth .button-link{color:var(--text)}
+body.smooth .button-link span{color:var(--accent)}
+
+/* Pill eyebrows + headings */
+body.smooth .eyebrow{display:inline-flex;align-items:center;padding:8px 14px;border:1px solid var(--stroke2);border-radius:999px;background:#ffffff06;color:var(--soft);letter-spacing:.18em}
+body.smooth .eyebrow>span:first-child{color:var(--accent)}
+body.smooth .eyebrow.light{color:var(--soft)}
+body.smooth h1,body.smooth h2,body.smooth h3,body.smooth .profile-copy h2,body.smooth .product-copy h2{color:var(--text)}
+body.smooth .hero h1 em,body.smooth .intro-main h2 em,body.smooth .work-heading h2 em,body.smooth .product-copy h2 em,
+body.smooth .profile-copy h2 em,body.smooth .process-head h2 em,body.smooth .faq-layout h2 em,body.smooth .footer-main>p em{color:var(--accent)}
+body.smooth .hero-text,body.smooth .intro-lead,body.smooth .work-heading>p,body.smooth .process-head>p,body.smooth .profile-copy>p,
+body.smooth .product-copy>p,body.smooth .contact-layout>div>p{color:var(--muted)}
+
+/* Hero */
+body.smooth .hero-foot small,body.smooth .hero-bottom,body.smooth .visual-label,body.smooth .side-note{color:var(--muted)}
+body.smooth .hero-foot b{color:var(--text)}
+body.smooth .mini-avatars i{border-color:var(--bg)}
+body.smooth .mini-avatars i:last-child{background:var(--accent);color:var(--accent-ink)}
+body.smooth .hero-visual{background:radial-gradient(70% 60% at 50% 38%,#1d2618,var(--bg2) 72%);border:1px solid var(--stroke);box-shadow:0 30px 80px #000a,inset 0 1px 0 #ffffff10}
+body.smooth .sun-disc{background:radial-gradient(circle,#f0784f 0,#f0784f99 45%,transparent 70%);opacity:.55;filter:blur(2px)}
+body.smooth .orbit-tag{background:#141714e6;color:var(--text);border:1px solid var(--stroke2);backdrop-filter:blur(10px);box-shadow:0 18px 40px #0009}
+body.smooth .orbit-tag small{color:var(--muted)}
+body.smooth .tag-two .tag-icon{background:var(--accent);color:var(--accent-ink)}
+
+/* Ticker: thin, quiet */
+body.smooth .ticker{background:var(--bg2);border-block:1px solid var(--stroke);color:var(--soft)}
+body.smooth .ticker-track b{color:var(--accent)}
+
+/* Cards everywhere */
+body.smooth .benefit,body.smooth .business-card,body.smooth .steps article,body.smooth .faq-list details,body.smooth .contact-layout form{
+  background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--stroke);border-radius:var(--r);transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+body.smooth .benefit:hover,body.smooth .business-card:hover,body.smooth .steps article:hover{transform:translateY(-4px);border-color:var(--stroke2);box-shadow:0 24px 50px #000b}
+body.smooth .benefit-no,body.smooth .benefit p,body.smooth .business-card p,body.smooth .steps p,body.smooth .faq-list p{color:var(--muted)}
+body.smooth .benefit-icon{background:#d9f27b14;color:var(--accent);border:1px solid #d9f27b30}
+
+/* Product band */
+body.smooth .product-band{background:transparent}
+body.smooth .product-art{background:var(--bg2);border:1px solid var(--stroke)}
+body.smooth .product-sticker{background:var(--accent);color:var(--accent-ink)}
+body.smooth .check-list li{color:var(--soft)}
+body.smooth .check-list li span{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:6px;border-radius:50%;background:#d9f27b1f;color:var(--accent)}
+
+/* Work: search, filters, cards */
+body.smooth .search-field{border:1px solid var(--stroke2);border-radius:14px;padding:12px 16px;background:var(--card);color:var(--accent)}
+body.smooth .search-field input{color:var(--text);background:transparent}
+body.smooth .search-field input::placeholder{color:#767c6f}
+body.smooth .filter{border:1px solid var(--stroke2);border-radius:999px;background:transparent;color:var(--soft)}
+body.smooth .filter.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+body.smooth .business-card{overflow:hidden;color:var(--text)}
+body.smooth .business-card.featured{background:linear-gradient(180deg,#1a2014,var(--card))}
+body.smooth .card-meta,body.smooth .work-foot,body.smooth .no-results{color:var(--muted);border-color:var(--stroke)}
+body.smooth .card-meta b{color:var(--accent)}
+
+/* Inside the experience */
+body.smooth .profile-feature{background:transparent}
+body.smooth .phone{box-shadow:0 40px 80px #000c,0 0 0 1px #ffffff1a}
+body.smooth .phone-caption{color:var(--muted)}
+body.smooth .phone-caption span{color:var(--accent)}
+
+/* Process steps as cards */
+body.smooth .steps{gap:14px}
+body.smooth .steps article{padding:24px;border-top:1px solid var(--stroke)}
+body.smooth .steps article>span{display:inline-block;font-weight:700;letter-spacing:.18em;color:var(--accent)}
+body.smooth .steps article>span:before{content:"STEP\00a0"}
+body.smooth .steps b{color:var(--soft)}
+
+/* Contact */
+body.smooth .contact-section{background:transparent;padding:90px 0}
+body.smooth .contact-layout{padding:48px;border:1px solid var(--stroke);border-radius:30px;background:radial-gradient(60% 80% at 0% 0%,#d9f27b12,transparent 60%),var(--bg2)}
+body.smooth .contact-meta{color:var(--muted)}
+body.smooth .contact-layout form{padding:26px}
+body.smooth .contact-layout label{color:var(--soft)}
+body.smooth .contact-layout input,body.smooth .contact-layout select,body.smooth .contact-layout textarea{background:#0a0b0a;color:var(--text);border:1px solid var(--stroke2);border-radius:12px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+body.smooth .contact-layout input:focus,body.smooth .contact-layout select:focus,body.smooth .contact-layout textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px #d9f27b1f;outline:0}
+body.smooth .form-title{color:var(--soft)}
+body.smooth .form-title span{color:var(--accent)}
+
+/* FAQ */
+body.smooth .faq-list{display:grid;gap:10px}
+body.smooth .faq-list details{padding:18px 20px}
+body.smooth .faq-list summary{color:var(--text)}
+body.smooth .faq-list summary span{color:var(--accent);transition:transform .3s var(--ease)}
+body.smooth .faq-list details[open] summary span{transform:rotate(45deg)}
+
+/* Footer with giant faded wordmark */
+body.smooth .footer{background:transparent;border-top:1px solid var(--stroke);position:relative;overflow:hidden;padding-bottom:clamp(70px,13vw,170px)}
+body.smooth .footer:after{content:"ONECLICK";position:absolute;left:50%;bottom:-.18em;transform:translateX(-50%);white-space:nowrap;pointer-events:none;
+  font:700 clamp(80px,19vw,260px)/1 var(--display);letter-spacing:-.07em;background:linear-gradient(180deg,#d9f27b30,transparent 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.smooth .footer-bottom{border-color:var(--stroke);color:var(--muted)}
+body.smooth .footer-top{color:var(--soft)}
+
+/* Modal */
+body.smooth .modal-panel{background:var(--card2);color:var(--text);border:1px solid var(--stroke2);border-radius:24px}
+body.smooth .modal-panel>p{color:var(--muted)}
+body.smooth .modal-x{color:var(--text)}
+body.smooth .modal-monogram{background:var(--accent);color:var(--accent-ink)}
+body.smooth .modal-actions a{background:#ffffff10;border:1px solid var(--stroke2);border-radius:12px;color:var(--text)}
+
+/* Sticky CTA bar + WhatsApp bubble (replace the back-to-top button) */
+body.smooth #oc-top{display:none}
+.sticky-cta{position:fixed;z-index:40;left:50%;bottom:16px;width:min(720px,calc(100% - 24px));display:flex;align-items:center;gap:14px;padding:10px 10px 10px 18px;
+  background:#0d0f0dee;color:#f3f5ee;border:1px solid #ffffff1f;border-radius:18px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 50px #000c;
+  transform:translate(-50%,140%);opacity:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.sticky-cta.is-visible{transform:translate(-50%,0);opacity:1}
+.sticky-cta span{flex:1;min-width:0;font:700 13px/1.25 var(--display);letter-spacing:.02em}
+.sticky-cta small{display:block;font:500 12px var(--body);color:#9da394;letter-spacing:0;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky-btn{flex:none;background:#d9f27b;color:#11160c;font-weight:700;font-size:14px;padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px #d9f27b33}
+.sticky-x{flex:none;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:#9da394;font-size:20px;cursor:pointer}
+.sticky-x:hover{background:#ffffff10;color:#fff}
+.wa-float{position:fixed;z-index:41;right:16px;bottom:16px;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px #25d36655;transition:transform .25s,bottom .45s cubic-bezier(.2,.7,.2,1)}
+.wa-float:hover{transform:scale(1.06)}
+.wa-float svg{width:28px;height:28px;fill:#fff}
+body.has-sticky .wa-float{bottom:92px}
+@media(min-width:900px){body.has-sticky .wa-float{bottom:16px}}
+@media(max-width:650px){
+  .sticky-cta{bottom:10px;padding:8px 8px 8px 14px;gap:8px}
+  .sticky-btn{font-size:13px;padding:11px 13px}
+  body.has-sticky .wa-float{bottom:86px}
+  body.smooth .header{margin-top:8px;top:8px;width:calc(100% - 16px);border-radius:16px}
+  body.smooth .contact-layout{padding:22px;border-radius:24px}
+}
+@media(prefers-reduced-motion:reduce){.sticky-cta,.wa-float{transition:none}}
+
+/* Fixes: top fade behind floating header, card art, dividers, FAQ icons */
+body.smooth:after{content:"";position:fixed;top:0;left:0;right:0;height:16px;background:linear-gradient(var(--bg),transparent);z-index:19;pointer-events:none}
+body.smooth .work-toolbar{border-color:var(--stroke)}
+body.smooth .card-art,body.smooth .card-art[class*=" "]{background:radial-gradient(70% 90% at 50% 0%,#d9f27b22,transparent 70%),#1a1d19}
+body.smooth .card-art.salon{background:radial-gradient(70% 90% at 50% 0%,#f0784f33,transparent 70%),#1d1916}
+body.smooth .card-art:before{border-color:#ffffff1c;box-shadow:0 0 0 22px #ffffff08,0 0 0 44px #ffffff05}
+body.smooth .card-chip{background:#ffffff12;color:var(--soft);border:1px solid var(--stroke2);border-radius:999px;padding:6px 10px}
+body.smooth .card-arrow{color:var(--accent)}
+body.smooth .card-emblem{background:#0b0c0b;border-color:var(--stroke2);color:var(--text)}
+body.smooth .card-category{color:var(--muted)}
+body.smooth .business-card h3{color:var(--text)}
+body.smooth .faq-list summary span{background:#d9f27b14;border:1px solid #d9f27b33;color:var(--accent)}
+body.smooth .faq-list details[open]{border-color:var(--stroke2)}
+body.smooth .steps article>span{display:inline-flex;align-self:flex-start;width:auto;height:auto;min-width:0;padding:6px 12px;margin-bottom:18px;border-radius:999px;
+  background:#d9f27b14;border:1px solid #d9f27b33;color:var(--accent);font:700 11px/1 var(--display);letter-spacing:.18em}
+/* WhatsApp lives inside the sticky bar on phones and tablets, so nothing floats over content */
+.sticky-wa{display:none;flex:none;width:44px;height:44px;border-radius:12px;background:#25d366;place-items:center}
+.sticky-wa svg{width:22px;height:22px;fill:#fff}
+@media(max-width:899px){body.has-sticky .wa-float{opacity:0;visibility:hidden;pointer-events:none}.sticky-wa:not([hidden]){display:grid}}
+.wa-float{transition:transform .25s,opacity .3s,visibility .3s,bottom .45s cubic-bezier(.2,.7,.2,1)}
+/* Mobile menu panel */
+body.smooth .header nav.open{background:#0d0f0df2;border:1px solid var(--stroke2);border-radius:18px;margin-top:8px;padding:8px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 24px 60px #000c}
+body.smooth .header nav.open a{color:var(--soft);border-radius:12px;padding:14px 16px;font-size:15px}
+body.smooth .header nav.open a:hover,body.smooth .header nav.open a.is-active{background:#ffffff0a;color:var(--text)}
+body.smooth .header nav.open a:before,body.smooth .header nav.open a:after{display:none}
+body.smooth .header nav.open{background:#0d0f0d;gap:2px}
+body.smooth .header nav.open a{padding:13px 16px}

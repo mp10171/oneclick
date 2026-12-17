@@ -175,3 +175,30 @@ loadBusinesses();
     nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menuButton.setAttribute("aria-expanded", "false")));
   }
 })();
+
+/* Smooth theme: sticky call-to-action bar and WhatsApp bubble. */
+(() => {
+  const bar = document.getElementById("sticky-cta"), close = document.getElementById("sticky-x");
+  const wa = document.getElementById("wa-float"), hero = document.querySelector(".hero"), contact = document.getElementById("contact");
+  if (!bar) return;
+  let dismissed = sessionStorage.getItem("oc-sticky-hidden") === "1", contactInView = false;
+  const update = () => {
+    const pastHero = hero ? hero.getBoundingClientRect().bottom < 0 : scrollY > 500;
+    const show = pastHero && !contactInView && !dismissed;
+    bar.classList.toggle("is-visible", show);
+    document.body.classList.toggle("has-sticky", show);
+  };
+  if (contact && "IntersectionObserver" in window) new IntersectionObserver(e => { contactInView = e[0].isIntersecting; update(); }).observe(contact);
+  addEventListener("scroll", update, { passive: true }); update();
+  close?.addEventListener("click", () => { dismissed = true; sessionStorage.setItem("oc-sticky-hidden", "1"); update(); });
+  // Show the WhatsApp bubble once the site settings provide a number.
+  const showWa = () => {
+    const n = (CONFIG.whatsappNumber || "").replace(/\D/g, "");
+    if (!wa || !n) return false;
+    const href = `https://wa.me/${n}?text=${encodeURIComponent("Hi ONECLICK! I'd like a smart QR page for my business.")}`;
+    wa.href = href; wa.hidden = false;
+    const sw = document.getElementById("sticky-wa"); if (sw) { sw.href = href; sw.hidden = false; }
+    return true;
+  };
+  if (!showWa()) { let tries = 0; const t = setInterval(() => { if (showWa() || ++tries > 20) clearInterval(t); }, 300); }
+})();
