@@ -21,9 +21,16 @@
   function chip(label, on, onClick, cls = '') {
     const c = el('button', 'chip ' + cls + (on ? ' on' : ''), label); c.type = 'button'; c.onclick = onClick; return c;
   }
-  const BRAND_ICONS = {whatsapp:'https://cdn.simpleicons.org/whatsapp/25D366',instagram:'https://cdn.simpleicons.org/instagram/E4405F',facebook:'https://cdn.simpleicons.org/facebook/0866FF',google:'https://cdn.simpleicons.org/google/4285F4',maps:'https://cdn.simpleicons.org/googlemaps/4285F4'};
-  const BRAND_FALLBACK = {whatsapp:'✆',instagram:'◎',facebook:'f',google:'G',maps:'⌖'};
-  function brandMark(name){const src=BRAND_ICONS[name];if(!src)return null;const img=el('img','brand-mark-icon');img.src=src;img.alt=name;img.loading='lazy';img.onerror=()=>img.replaceWith(el('span','brand-fallback',BRAND_FALLBACK[name]||'↗'));return img;}
+  // Built-in icons (no external requests), so they always show on every phone.
+  const ICONS = {
+    whatsapp: '<svg viewBox="0 0 24 24"><path fill="#25D366" d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.2-.6-.4M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5"/></svg>',
+    phone: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="#E4405F" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#E4405F" stroke="none"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0866FF"/><path fill="#fff" d="M13.6 23v-8.4h2.5l.4-2.9h-2.9V9.9c0-.8.3-1.4 1.4-1.4h1.6V5.9a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2H8.1v2.9h2.4V23z"/></svg>',
+    google: '<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>',
+    maps: '<svg viewBox="0 0 24 24"><path fill="#EA4335" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>'
+  };
+  function brandMark(name){const svg=ICONS[name];if(!svg)return null;const s=el('span','brand-mark-icon');s.setAttribute('aria-hidden','true');s.innerHTML=svg;return s;}
   function setupThemes(){const key='oneclick-theme:'+slug;const apply=theme=>{if(theme==='brand')document.documentElement.removeAttribute('data-profile-theme');else document.documentElement.dataset.profileTheme=theme;localStorage.setItem(key,theme);};apply(localStorage.getItem(key)||'brand');const trigger=$('themeToggle'),menu=$('themeMenu');if(!trigger||!menu)return;trigger.onclick=()=>{menu.hidden=!menu.hidden;};menu.querySelectorAll('[data-profile-theme]').forEach(btn=>btn.onclick=()=>{apply(btn.dataset.profileTheme);menu.hidden=true;});document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!trigger.contains(e.target))menu.hidden=true;});}
   // Business colour drives the page accent; very dark or invalid colours fall back to ONECLICK orange.
   function setAccent(c) {
@@ -71,7 +78,7 @@
     // primary actions
     const pa = $('primaryActions');
     if (b.whatsapp) { const a=el('a','primary'),ic=brandMark('whatsapp');if(ic)a.append(ic);a.append('WhatsApp');a.href=waLink(b.whatsapp);a.target='_blank';a.rel='noopener';pa.append(a); }
-    if (b.phone) { const a = el('a', '', '☏ Call now'); a.href = telLink(b.phone); pa.append(a); }
+    if (b.phone) { const a = el('a'); a.append(brandMark('phone'), 'Call now'); a.href = telLink(b.phone); pa.append(a); }
     pa.hidden = !pa.children.length;
 
     // numbered sections
@@ -94,7 +101,7 @@
     if (b.instagram) L.append(row('brand:instagram', 'Instagram', 'Follow along', b.instagram));
     if (b.facebook) L.append(row('brand:facebook', 'Facebook', 'Like our page', b.facebook));
     if (b.mapUrl) L.append(row('brand:maps', 'Find us', 'Get directions', b.mapUrl));
-    if (b.phone) L.append(row('☏', 'Call', b.phone, telLink(b.phone)));
+    if (b.phone) L.append(row('brand:phone', 'Call', b.phone, telLink(b.phone)));
     if (b.whatsapp) L.append(row('brand:whatsapp', 'WhatsApp', 'Chat with us', waLink(b.whatsapp)));
     if (b.website) L.append(row('◍', 'Website', 'Visit our site', b.website));
     if (rv) L.append(row('brand:google', 'Google reviews', 'Write directly on Google', rv));
@@ -108,7 +115,7 @@
     const bb = $('bottombar');
     const add=(ic,t,h,fn)=>{const a=el('a');a.href=h||'#';if(/^https?:/.test(h||'')){a.target='_blank';a.rel='noopener';}if(fn)a.onclick=e=>{e.preventDefault();fn();};const span=el('span'),mark=ic.startsWith('brand:')?brandMark(ic.slice(6)):null;if(mark)span.append(mark);else span.textContent=ic;a.append(span,t);bb.append(a);};
     if (rv) add('brand:google', 'AI Review', null, openReview);
-    if (b.phone) add('☏', 'Call', telLink(b.phone));
+    if (b.phone) add('brand:phone', 'Call', telLink(b.phone));
     if (b.whatsapp) add('brand:whatsapp', 'WhatsApp', waLink(b.whatsapp));
     if (b.mapUrl) add('brand:maps', 'Location', b.mapUrl);
     bb.hidden = !bb.children.length;

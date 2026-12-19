@@ -64,3 +64,11 @@
 :root[data-profile-theme] .hero .tagline{color:var(--on-accent)}
 :root[data-profile-theme] .hero .kicker{color:#ffffffb8}
 :root[data-profile-theme] .hero h1{color:#fff}
+
+/* Built-in SVG icons */
+.brand-mark-icon{display:inline-grid;place-items:center;width:23px;height:23px;flex:none}
+.brand-mark-icon svg{width:100%;height:100%;display:block}
+.hero .actions .brand-mark-icon{width:20px;height:20px}
+.bottombar a>span{display:grid;place-items:center;height:22px}
+.bottombar .brand-mark-icon{width:21px;height:21px}
+.hero .actions .brand-mark-icon{filter:none}
